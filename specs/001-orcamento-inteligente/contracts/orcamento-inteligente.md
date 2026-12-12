@@ -98,3 +98,9 @@ Forma única `{"requisicaoId":"r1","erro":{"codigo":"TEMPO_LIMITE"}}`. O aplicat
 | 500 | `ERRO_INTERNO` | Falha inesperada, com detalhes mantidos fora da resposta. |
 
 Sem repetição automática. O mobile mantém o texto original enquanto a tela estiver aberta e permite nova tentativa explícita. Nenhuma falha produz proposta válida ou orçamento persistido.
+
+## Paridade do modo de desenvolvimento
+
+O Mock Provider é injetado no mesmo endpoint e passa pelas mesmas validações e encadeamento do modo real. A fixture é escolhida por lista fechada na configuração local do processo, sem parâmetro público e sem exigir chave. Os cenários inválidos simulam respostas do provedor rejeitadas pelo backend. O cliente recebe o envelope de erro do contrato. A inicialização simulada deve falhar em produção.
+
+`unidadeSolicitada` e `estadoUnidade` são dados extraídos. Unidade de cobrança capturada, itens de revisão, totais e confirmação são computados localmente conforme os [campos canônicos](../data-model.md#campos-canônicos-e-fronteira-rest).

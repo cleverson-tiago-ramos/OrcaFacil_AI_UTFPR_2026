@@ -20,7 +20,7 @@ Entregar um fluxo Android e iOS que recebe uma solicitação em português, inte
 | Backend proposto | O diretório está vazio. Express 5, SDK oficial `@google/genai`, Zod 4, TypeScript 6 e tipos Node 24 e Express 5. Fixar versões resolvidas em lockfile na implementação após checar compatibilidade. Usar suporte a `.env` do Node. |
 | Persistência | SQLite local com migrações incrementais e transações. Backend sem banco e sem armazenamento de propostas. Cache vetorial efêmero. |
 | Plataformas | Android e iOS, observando os mínimos do Expo SDK 58 e testando em aparelho ou simulador compatível. |
-| Testes | `node:test` para domínio puro TypeScript e API com adaptador Gemini falso. Testes de comportamento da tela e persistência em Android e iOS. Integração real separada com dados fictícios. |
+| Testes | `node:test` para domínio puro TypeScript e API com adaptador Gemini falso. Suíte nativa de persistência em Android e iOS com banco efêmero, via rota de desenvolvimento. Ensaios com Gemini real exigem `npm run test:real` no backend. |
 | Desempenho | Orçamento de 12 s no backend e 14 s no aplicativo. Meta inicial de até 8 s no p95 em rede estável, a medir com catálogo aquecido. Sem retentativas automáticas. |
 | Limites iniciais | Até 2.000 caracteres por solicitação, 100 serviços, 20 ocorrências e 128 KiB de JSON recebido. Acima dos limites, apresentar instrução para reduzir o pedido ou catálogo. |
 | Escala | Uma demonstração acadêmica individual. Sem infraestrutura adicional de autenticação, Docker, PostgreSQL, Redis ou banco vetorial. |
@@ -108,16 +108,16 @@ Aplicar RF-019 ao formulário, estados de geração, revisão e erros. O roteiro
 |---|---|
 | Orientação e contexto | Reutilizar `AGENTS.md` e Agent Skills existentes. Para cada mudança, fornecer constituição, requisitos, contrato, casos de teste e docs oficiais do SDK em uso. |
 | Verificação | Usar comandos de lint, tipos mobile e backend, testes unitários e de contrato. Reutilizar ESLint, `eslint-config-expo` e `eslint.config.js` existentes para o mobile. Definir configuração adequada ao backend quando ele for criado. Separar o backend do escopo do TS Expo quando o backend ganhar configuração própria. |
-| Hooks e revisão | Prever hook de pré-commit local e opcional para verificações rápidas quando suportado. Validação completa antes de concluir tarefas e revisão humana dos resultados. |
+| Hooks e revisão | Prever hook de pré-commit local e opcional para verificações rápidas quando suportado. `npm run validate` e o hook usam apenas suítes comuns sem chamadas reais. Revisão humana e registros separados dos resultados. |
 | ADRs | [research.md](research.md) registra decisões e alternativas da feature. Promover decisões compartilhadas para ADRs em `docs/` na implementação quando necessário. |
 | MCP | Avaliar MCP oficial de documentação Gemini para consultas de referência durante o desenvolvimento, em modo de leitura e sem dados do catálogo. As páginas oficiais suprem a mesma necessidade se a integração estiver indisponível. |
 | IA em execução | A API usa Gemini para extração e embeddings. Os mecanismos de desenvolvimento e validação não fazem parte do aplicativo. |
 
 ## Sequência e riscos para a apresentação
 
-- **Até 12/12** — Validar acesso aos modelos e preparar catálogo local, domínio financeiro e fixtures de avaliação.
+- **Até 12/12** — Sondar acesso, credenciais, quota e recursos dos modelos com entradas sintéticas, em paralelo ao catálogo local, domínio financeiro e fixtures. A sondagem independe do adaptador.
 - **13 a 14/12** — Integrar cliente, API e revisão. Validar transação local, maturidade dos casos de falha e correspondências calibradas.
-- **15/12** — Ensaiar Android e iOS, testar rede e chave do ambiente de demonstração, confirmar caso real e preparar roteiro com adaptador simulado identificado.
+- **15/12** — Fechar validação funcional e preparar roteiro com `npm run dev:mock` identificado. Em paralelo, ensaiar Android/iOS, integração real, latência e calibração quando houver ambiente disponível. Registrar bloqueios sem aprovar casos não executados.
 - **16/12** — Apresentar a cadeia de IA e o controle humano. O modo simulado serve para demonstrar o fluxo se a rede falhar. A integração real é validada separadamente.
 
 Riscos que permanecem são acesso e quota Gemini, latência com cache frio, disponibilidade de dispositivo iOS, qualidade do conjunto rotulado e prazo curto. O plano fixa modelos, limites e critérios de aceitação. Calibração, medição e confirmação de disponibilidade dependem da implementação e dos ensaios. Em caso de falha na calibração, usar revisão manual para correspondências semânticas não aprovadas.

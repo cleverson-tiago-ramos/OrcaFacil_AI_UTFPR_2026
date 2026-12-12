@@ -4,11 +4,11 @@
 
 | Entidade | Campos essenciais e invariantes |
 |---|---|
-| Serviço | `id` estável, nome, descrição, código da unidade, aceitaFrações, indicador explícito de gratuidade e preçoUnitárioCentavos inteiro obrigatório. Zero exige gratuidade explícita e serviço gratuito exige preço zero. Dados necessários para novas associações. |
-| Unidade de cobrança | Enum de domínio `un`, `m`, `m²`, `m³`, `h`, `diária`, `kg`, `L`, `serviço`. Sinônimos textuais podem ser normalizados para o mesmo código. Unidades diferentes não são convertidas. |
+| Serviço | `id` estável, nome, descrição, `codigoUnidade`, aceitaFrações, indicador explícito de gratuidade e preçoUnitárioCentavos inteiro obrigatório. Zero exige gratuidade explícita e serviço gratuito exige preço zero. Dados necessários para novas associações. |
+| Unidade de cobrança | Campo canônico `codigo`, enum de domínio `un`, `m`, `m²`, `m³`, `h`, `diária`, `kg`, `L`, `serviço`. Sinônimos textuais podem ser normalizados para o mesmo código. Unidades diferentes não são convertidas. |
 | Orçamento | `id` gerado localmente para uma confirmação, data da confirmação e totalCentavos inteiro. Só existe na persistência após confirmação bem-sucedida. |
 | Item de orçamento | `id`, `orcamentoId`, ordem, quantidade decimal canônica, subtotalCentavos inteiro, indicação de unidade assumida, contexto relevante, snapshot operacional e snapshots de origem quando consolidados. Relação N:1 com orçamento. |
-| Service Snapshot | Identificador, nome, descrição, código da unidade, aceitaFrações e preçoUnitárioCentavos e indicação de gratuidade. Campos imutáveis para a associação, copiados juntos do SQLite. Incluído no item persistido, sem vínculo referencial obrigatório ao serviço atual. |
+| Service Snapshot | Identificador, nome, descrição, `codigoUnidade`, aceitaFrações e preçoUnitárioCentavos e indicação de gratuidade. Campos imutáveis para a associação, copiados juntos do SQLite. Incluído no item persistido, sem vínculo referencial obrigatório ao serviço atual. |
 
 Usar tabelas de serviço, orçamento e itens. Armazenar o snapshot operacional em colunas do item e proveniência de consolidação em JSON validado, se houver. Chave estrangeira entre item e orçamento, sem exclusão em cascata do catálogo para orçamentos. Ler o catálogo atual no momento da associação ou substituição. Finalizar em transação exclusiva com ID único para que repetir uma confirmação após resultado incerto não duplique registros. O texto integral da solicitação fica no estado da tela e não integra o orçamento salvo.
 
@@ -20,7 +20,19 @@ Usar tabelas de serviço, orçamento e itens. Armazenar o snapshot operacional e
 | Ocorrência extraída | Identificador gerado pela aplicação, ordem, expressão solicitada, trecho e intervalos verificáveis, quantidade, unidade explícita ou estados de ausência e ambiguidade, contexto quando informado. Ocorrências repetidas mantêm identidade própria. |
 | Correspondência semântica | Identificador da ocorrência, estado `inequivoca`, `ambigua` ou `inexistente`, candidatos do catálogo enviado e, para diagnóstico sem conteúdo, regra aplicada. Escore interno não determina preço nem é necessário à revisão. |
 | Pendência | Códigos para correspondência ausente ou ambígua, quantidade ausente, inválida ou ambígua, unidade ausente ainda sem aplicação do catálogo, ambígua ou incompatível, ou operação fora dos limites. Um item pode ter múltiplas pendências. |
-| Proposta em revisão | Itens válidos ou pendentes, totais parciais e estado da confirmação. Em memória até finalização ou descarte. |
+| Proposta em revisão | `itens`, `totalParcialCentavos`, `totalCentavos` e `estadoConfirmacaoHumana`. Em memória até finalização ou descarte. |
+
+## Campos canônicos e fronteira REST
+
+| Campo | Semântica |
+|---|---|
+| `Unidade de cobrança.codigo` | Código canônico da unidade. `Serviço.codigoUnidade` e `Service Snapshot.codigoUnidade` usam o mesmo domínio. |
+| `Proposta em revisão.itens` | Itens locais válidos ou pendentes, vinculados aos snapshots quando associados. |
+| `Proposta em revisão.totalParcialCentavos` | Soma dos subtotais válidos enquanto houver pendências. Não representa o valor final do orçamento. |
+| `Proposta em revisão.totalCentavos` | Total geral dos subtotais arredondados quando houver itens válidos e nenhuma pendência. O total aprovado é persistido em `Orçamento.totalCentavos`. |
+| `Proposta em revisão.estadoConfirmacaoHumana` | Indica se os valores atuais foram confirmados explicitamente pela pessoa. Uma edição exige nova confirmação para gravar. |
+
+A REST envia `unidadeSolicitada` e `estadoUnidade` como evidências da solicitação. `codigoUnidade` é dado local do catálogo e do snapshot, inclusive quando assumido. Itens revisados, totais e confirmação pertencem ao domínio local. Nenhum desses campos é adicionado ao payload público.
 
 ## Regras e estados
 

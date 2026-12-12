@@ -1,0 +1,27 @@
+{
+  "name": "orcafacil-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env --watch src/index.ts",
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test 'tests/unit/**/*.test.ts' 'tests/contract/**/*.test.ts'",
+    "test:real": "node --env-file-if-exists=.env scripts/test-real.mjs"
+  },
+  "dependencies": {
+    "express": "5.3.0"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.4",
+    "@typescript-eslint/parser": "8.75.0",
+    "eslint": "9.39.5",
+    "typescript": "6.0.3"
+  }
+}

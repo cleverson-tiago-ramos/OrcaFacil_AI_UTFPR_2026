@@ -8,10 +8,9 @@ import { ThemedText } from '@/components/themed-text';
 import { Botao } from './controles';
 import { ItemRevisavel } from './item-revisavel';
 
-export function Revisao({ itens, atualizar, catalogo, selecionar }: {
-  selecionar: (item: ItemRevisao, servico: Servico) => void;
+export function Revisao({ itens, atualizar, catalogo, selecionar, manual = false }: {
   itens: ItemRevisao[]; atualizar: (itens: ItemRevisao[]) => void; catalogo: Servico[];
-}) {
+} & ({ manual: true; selecionar?: never } | { manual?: false; selecionar: (item: ItemRevisao, servico: Servico) => void })) {
   const [removidos, setRemovidos] = useState<ItemRevisao[]>([]);
   const [marcados, setMarcados] = useState<string[]>([]);
   const [erro, setErro] = useState<string | null>(null);
@@ -36,13 +35,14 @@ export function Revisao({ itens, atualizar, catalogo, selecionar }: {
 
   return <View style={{ gap: 14 }}>
     <View ref={foco} accessible accessibilityRole="header" accessibilityLabel="Revisar proposta"><ThemedText style={{ fontSize: 20, fontWeight: '700' }}>Revisar proposta</ThemedText></View>
-    {!itens.length && <ThemedText>Todos os itens foram removidos. Reponha um item ou edite a solicitação.</ThemedText>}
+    {!manual && !itens.length && <ThemedText>Todos os itens foram removidos. Reponha um item ou edite a solicitação.</ThemedText>}
     {itens.map(item => <ItemRevisavel key={item.id} item={item} catalogo={catalogo} marcado={marcados.includes(item.id)}
-      escolherServico={servico => selecionar(item, servico)}
-      editar={novo => atualizar(itens.map(i => i.id === item.id ? novo : i))}
+      escolherServico={servico => selecionar?.(item, servico)}
+      manual={manual}
+      editar={novo => { setErro(null); atualizar(itens.map(i => i.id === item.id ? novo : i)); }}
       remover={() => {
         setErro(null);
-        setRemovidos([...removidos, item]);
+        if (!manual) setRemovidos([...removidos, item]);
         atualizar(itens.filter(i => i.id !== item.id));
         setMarcados(marcados.filter(id => id !== item.id));
       }}

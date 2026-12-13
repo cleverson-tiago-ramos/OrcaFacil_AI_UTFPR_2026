@@ -1,24 +1,28 @@
-import { Sparkles } from 'lucide-react-native';
-import { Link } from 'expo-router';
-import { View, StyleSheet } from 'react-native';
-import { Campo, Botao } from './controles';
+import { router } from 'expo-router';
+import { Plus, Sparkles } from 'lucide-react-native';
+import { View } from 'react-native';
+import { Campo, Botao, Cartao } from './controles';
 import { ThemedText } from '@/components/themed-text';
+import { useTheme } from '@/hooks/use-theme';
 
 export function Solicitacao({ texto, editar, gerar, carregando, catalogoVazio, indisponivel }: {
   texto: string; editar: (t: string) => void; gerar: () => void; carregando: boolean;
   catalogoVazio: boolean; indisponivel: boolean;
 }) {
-  return <View style={styles.grupo}>
-    <Campo rotulo="Solicitação de orçamento" placeholder="Ex.: Pintar 2,5 m² na cozinha"
+  const tema = useTheme();
+  return <Cartao>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <Sparkles size={22} color={tema.primary} />
+      <ThemedText accessibilityRole="header" type="subtitle" style={{ flex: 1 }}>Descreva o pedido</ThemedText>
+    </View>
+    <ThemedText themeColor="textSecondary">A IA sugere os serviços. Você revisa os itens e confirma os valores do seu catálogo.</ThemedText>
+    <Campo rotulo="Solicitação de orçamento" placeholder="Ex.: Pintar 2,5 m² na cozinha e instalar 3 tomadas."
       multiline maxLength={2000} value={texto} onChangeText={editar} editable={!carregando} />
+    <ThemedText type="small" themeColor="textSecondary">Evite incluir dados pessoais do cliente.</ThemedText>
     {catalogoVazio ? <>
       <ThemedText>Cadastre pelo menos um serviço para gerar uma proposta.</ThemedText>
-      <Link href={{ pathname: "/servicos", params: { origem: "orcamento" } }} push asChild><ThemedText accessibilityRole="link" style={styles.link}>Abrir cadastro de serviços</ThemedText></Link>
+      <Botao icone={Plus} titulo="Abrir cadastro de serviços" agir={() => router.push({ pathname: '/servicos', params: { origem: 'orcamento' } })} secundario />
     </> : null}
     <Botao icone={Sparkles} titulo="Gerar proposta" agir={gerar} bloqueado={carregando || indisponivel || catalogoVazio || !texto.trim()} />
-  </View>;
+  </Cartao>;
 }
-const styles = StyleSheet.create({
-  grupo: { gap: 12 },
-  link: { textDecorationLine: 'underline', minHeight: 48, paddingVertical: 12 },
-});

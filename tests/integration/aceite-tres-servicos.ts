@@ -42,7 +42,7 @@ export async function verificarAceiteTresServicos(db: ConexaoSql, url: string) {
       confirmado.itens.map(i => i.subtotalCentavos).join(',') !== '6250,13500,65000') {
     throw new Error('Subtotais ou total divergentes no teste de aceite.');
   }
-  await gravarOrcamento(db, confirmado);
+  await gravarOrcamento(db, { ...confirmado, origem: 'inteligente' });
 }
 
 export async function verificarPersistenciaAceite(db: ConexaoSql) {

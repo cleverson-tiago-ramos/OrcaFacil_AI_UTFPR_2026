@@ -1,3 +1,4 @@
+import { booleanoSql } from './orcamento-schema.ts';
 import type { ConexaoSql } from './tipos.ts';
 import { servicoSchema, type Servico } from '../domain/orcamento/catalogo.ts';
 
@@ -5,7 +6,7 @@ type Linha = Omit<Servico, 'aceitaFracoes' | 'gratuito'> & { aceitaFracoes: numb
 const selecao = 'SELECT id, nome, descricao, unidade AS codigoUnidade, aceita_fracoes AS aceitaFracoes, gratuito, preco_centavos AS precoCentavos FROM servicos';
 
 function ler(linha: Linha): Servico {
-  return servicoSchema.parse({ ...linha, aceitaFracoes: linha.aceitaFracoes === 1, gratuito: linha.gratuito === 1 });
+  return servicoSchema.parse({ ...linha, aceitaFracoes: booleanoSql.parse(linha.aceitaFracoes), gratuito: booleanoSql.parse(linha.gratuito) });
 }
 
 export async function listarServicos(db: ConexaoSql): Promise<Servico[]> {

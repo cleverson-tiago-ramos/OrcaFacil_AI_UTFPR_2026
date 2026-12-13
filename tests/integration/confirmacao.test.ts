@@ -33,8 +33,8 @@ export async function verificarFluxoMock(db: ConexaoSql, url: string) {
   deveRejeitar(() => prepararConfirmacao('confirmação', corrigidos, false));
   const confirmado = prepararConfirmacao('confirmação', corrigidos, true);
   exigir(confirmado.totalCentavos === 10000, 'Total divergente.');
-  await gravarOrcamento(db, confirmado);
-  await gravarOrcamento(db, confirmado);
+  await gravarOrcamento(db, { ...confirmado, origem: 'inteligente' });
+  await gravarOrcamento(db, { ...confirmado, origem: 'inteligente' });
   const salvo = await db.getFirstAsync<{ valor: number; total: number }>(
     'SELECT total_centavos AS valor, count(*) AS total FROM orcamentos WHERE id = ?', confirmado.id,
   );

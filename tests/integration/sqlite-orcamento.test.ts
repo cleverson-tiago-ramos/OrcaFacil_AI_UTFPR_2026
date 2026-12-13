@@ -6,7 +6,7 @@ import { capturarServico } from '../../src/domain/orcamento/service-snapshot.ts'
 export async function verificarOrcamento(db: ConexaoSql) {
   const item = { id: 'i1', ordem: 0, quantidade: '0.5', subtotalCentavos: 501, unidadeAssumida: true,
     contexto: 'Cozinha', snapshot: capturarServico(servicoTeste), origens: [] };
-  const pedido = { id: 'o1', confirmadoEm: '2026-12-12T12:00:00Z', totalCentavos: 501, itens: [item] };
+  const pedido = { origem: 'inteligente' as const, id: 'o1', confirmadoEm: '2026-12-12T12:00:00Z', totalCentavos: 501, itens: [item] };
   await gravarOrcamento(db, pedido);
   await gravarOrcamento(db, pedido);
   await db.runAsync('DELETE FROM servicos WHERE id = ?', servicoTeste.id);

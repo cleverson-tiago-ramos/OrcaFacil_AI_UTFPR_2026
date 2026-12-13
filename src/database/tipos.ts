@@ -10,3 +10,7 @@ export interface ExecutorSql {
 export interface ConexaoSql extends ExecutorSql {
   withExclusiveTransactionAsync(executar: (tx: ExecutorSql) => Promise<void>): Promise<void>;
 }
+
+export interface ConexaoLocal extends ConexaoSql {
+  closeAsync(): Promise<void>;
+}

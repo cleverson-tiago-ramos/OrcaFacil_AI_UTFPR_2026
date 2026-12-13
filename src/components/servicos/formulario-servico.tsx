@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Switch, View, StyleSheet } from 'react-native';
+import { Check } from 'lucide-react-native';
+import { useRef, useState } from 'react';
+import { AccessibilityInfo, Keyboard, Switch, View, StyleSheet } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { Botao, Campo, Cartao } from '@/components/orcamento/controles';
 import { lerPreco, unidades, type Servico, type Unidade } from '@/domain/orcamento/catalogo';
@@ -17,7 +18,12 @@ export function FormularioServico({ servico, salvar, fechar }: {
   const [erro, setErro] = useState('');
   const [ocupado, setOcupado] = useState(false);
 
+  const enviando = useRef(false);
+
   async function enviar() {
+    if (enviando.current) return;
+    enviando.current = true;
+    Keyboard.dismiss();
     setErro('');
     setOcupado(true);
     try {
@@ -26,29 +32,31 @@ export function FormularioServico({ servico, salvar, fechar }: {
       if (!gratuito && precoCentavos === 0) throw new Error('Marque a opção Serviço gratuito para cadastrar preço zero.');
       await salvar({ nome, descricao, codigoUnidade: unidade, aceitaFracoes, gratuito, precoCentavos });
     } catch (e) {
-      setErro(e instanceof Error ? e.message : 'Não foi possível salvar o serviço.');
-    } finally { setOcupado(false); }
+      const mensagem = e instanceof Error ? e.message : 'Não foi possível salvar o serviço.';
+      setErro(mensagem);
+      AccessibilityInfo.announceForAccessibility(mensagem);
+    } finally { enviando.current = false; setOcupado(false); }
   }
 
   return <Cartao>
     <ThemedText accessibilityRole="header" type="subtitle">{servico ? 'Editar serviço' : 'Novo serviço'}</ThemedText>
-    <Campo rotulo="Nome" value={nome} onChangeText={setNome} maxLength={100} />
-    <Campo rotulo="Descrição opcional" value={descricao} onChangeText={setDescricao} maxLength={300} />
+    <Campo rotulo="Nome" placeholder="Ex.: Pintura de parede" editable={!ocupado} value={nome} onChangeText={setNome} maxLength={100} />
+    <Campo rotulo="Descrição opcional" editable={!ocupado} value={descricao} onChangeText={setDescricao} maxLength={300} />
     <ThemedText>Unidade de cobrança · {unidade}</ThemedText>
     <View style={styles.unidades}>
-      {unidades.map(u => <Botao key={u} titulo={u} agir={() => setUnidade(u)} secundario={u !== unidade} />)}
+      {unidades.map(u => <Botao key={u} icone={u === unidade ? Check : undefined} titulo={u} bloqueado={ocupado} agir={() => setUnidade(u)} secundario={u !== unidade} />)}
     </View>
     <View style={styles.opcao}>
       <ThemedText>Aceita quantidades fracionárias</ThemedText>
-      <Switch accessibilityLabel="Aceita quantidades fracionárias" value={aceitaFracoes} onValueChange={setFracoes} />
+      <Switch disabled={ocupado} accessibilityLabel="Aceita quantidades fracionárias" value={aceitaFracoes} onValueChange={setFracoes} />
     </View>
     <View style={styles.opcao}>
       <ThemedText>Serviço gratuito</ThemedText>
-      <Switch accessibilityLabel="Serviço gratuito" value={gratuito} onValueChange={setGratuito} />
+      <Switch disabled={ocupado} accessibilityLabel="Serviço gratuito" value={gratuito} onValueChange={setGratuito} />
     </View>
-    {!gratuito && <Campo rotulo="Preço em reais" keyboardType="decimal-pad" value={preco} onChangeText={setPreco} />}
-    {erro ? <ThemedText accessibilityRole="alert" accessibilityLiveRegion="polite">{erro}</ThemedText> : null}
-    <Botao titulo="Salvar serviço" agir={enviar} bloqueado={ocupado} />
+    {!gratuito && <Campo rotulo="Preço em reais" placeholder="0,00" editable={!ocupado} keyboardType="decimal-pad" value={preco} onChangeText={setPreco} />}
+    {erro ? <ThemedText themeColor="danger" accessibilityRole="alert" accessibilityLiveRegion="polite">{erro}</ThemedText> : null}
+    <Botao icone={Check} titulo={ocupado ? 'Salvando…' : 'Salvar serviço'} agir={enviar} bloqueado={ocupado} />
     <Botao titulo="Cancelar edição" agir={fechar} bloqueado={ocupado} secundario />
   </Cartao>;
 }

@@ -1,0 +1,32 @@
+{
+  "servicos": 1,
+  "ambiente": "host, fronteira de serviço",
+  "versaoPrompt": "v2",
+  "contagem": {
+    "geracoes": 11,
+    "embeddings": 7,
+    "falhas": {
+      "geracoes_prazo": 4
+    },
+    "suspenso": false
+  },
+  "calibracaoAtiva": false,
+  "frio": null,
+  "aquecido": {
+    "cache": "aquecido",
+    "planejadas": 20,
+    "tentativas": 10,
+    "sucessos": 5,
+    "p95Ms": 2218,
+    "tempos": [
+      1415,
+      2218,
+      1882,
+      1397,
+      1611
+    ],
+    "erros": {
+      "TEMPO_LIMITE": 5
+    }
+  }
+}

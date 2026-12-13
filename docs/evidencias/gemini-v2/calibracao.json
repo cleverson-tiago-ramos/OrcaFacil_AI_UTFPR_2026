@@ -1,0 +1,87 @@
+{
+  "configuracao": {
+    "aprovado": false,
+    "geracao": "gemini-3.5-flash-lite",
+    "embedding": "gemini-embedding-2",
+    "versao": "v2",
+    "dimensoes": 768,
+    "estrategia": "few-shot",
+    "parametros": {
+      "piso": 0.1,
+      "limiar": 0.5,
+      "margem": 0.03
+    },
+    "cobertura": 0,
+    "incorretas": 0
+  },
+  "contagem": {
+    "geracoes": 5,
+    "embeddings": 2,
+    "falhas": {
+      "geracoes_503": 1,
+      "geracoes_prazo": 3
+    },
+    "suspenso": true
+  },
+  "pares": [],
+  "ajuste": {
+    "corretas": 1,
+    "incorretas": 0,
+    "inequívocas": 1,
+    "cobertura": 1,
+    "classes": {
+      "inequivoca": {
+        "corretas": 1,
+        "incorretas": 0,
+        "inequívocas": 1,
+        "semAssociacao": 0
+      }
+    }
+  },
+  "aceite": {
+    "corretas": 0,
+    "incorretas": 0,
+    "inequívocas": 0,
+    "cobertura": 0,
+    "classes": {}
+  },
+  "zeroShot": {
+    "corretas": 0,
+    "incorretas": 0,
+    "inequívocas": 0,
+    "cobertura": 0,
+    "classes": {}
+  },
+  "coberturaOperacional": {
+    "ajuste": 1,
+    "aceite": 0,
+    "zeroShot": 0
+  },
+  "falhas": {
+    "ajuste": {
+      "503": 1,
+      "sem-status-http": 3
+    },
+    "aceite": {},
+    "zeroShot": {}
+  },
+  "escoresAjuste": [
+    {
+      "categoria": "inequivoca",
+      "esperado": [
+        "s1"
+      ],
+      "rankings": [
+        [
+          {
+            "ref": "s1",
+            "escore": 0.798966334708379
+          }
+        ]
+      ],
+      "extracaoValida": true
+    }
+  ],
+  "escoresAceite": [],
+  "escoresControle": []
+}

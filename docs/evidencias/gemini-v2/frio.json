@@ -1,0 +1,31 @@
+{
+  "servicos": 1,
+  "ambiente": "host, fronteira de serviço",
+  "versaoPrompt": "v2",
+  "contagem": {
+    "geracoes": 8,
+    "embeddings": 4,
+    "falhas": {
+      "geracoes_503": 4,
+      "geracoes_prazo": 2
+    },
+    "suspenso": false
+  },
+  "calibracaoAtiva": false,
+  "frio": {
+    "cache": "frio",
+    "planejadas": 20,
+    "tentativas": 8,
+    "sucessos": 2,
+    "p95Ms": 3699,
+    "tempos": [
+      3308,
+      3699
+    ],
+    "erros": {
+      "IA_INDISPONIVEL": 4,
+      "TEMPO_LIMITE": 2
+    }
+  },
+  "aquecido": null
+}

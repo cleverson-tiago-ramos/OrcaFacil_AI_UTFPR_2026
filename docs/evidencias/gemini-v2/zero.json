@@ -1,0 +1,14 @@
+{
+  "conjunto": "ajuste",
+  "caso": 2,
+  "estrategia": "zero-shot",
+  "valida": false,
+  "contagem": {
+    "geracoes": 1,
+    "embeddings": 0,
+    "falhas": {
+      "extracao_schema": 1
+    },
+    "suspenso": false
+  }
+}

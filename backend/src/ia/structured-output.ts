@@ -1,13 +1,13 @@
+import { decimalDoLiteral } from '../validation/evidencias.ts';
 import { z } from 'zod';
 import { ocorrenciaBase } from '../validation/interpretacoes.ts';
 
 const ocorrenciaProvedor = ocorrenciaBase.extend({
   quantidade: z.preprocess((quantidade) => {
     if (typeof quantidade !== 'object' || quantidade === null || !('valor' in quantidade)) return quantidade;
-    if (typeof quantidade.valor !== 'string' || !/^\d+,\d+$/.test(quantidade.valor)) return quantidade;
-    const [inteiro, fracao] = quantidade.valor.split(',');
-    const resto = fracao.replace(/0+$/, '');
-    return { ...quantidade, valor: `${BigInt(inteiro)}${resto ? '.' + resto : ''}` };
+    const valor = quantidade.valor;
+    if (typeof valor !== 'string' || valor.length > 2000 || !/^\d+(?:[.,]\d+)?$/.test(valor)) return quantidade;
+    return { ...quantidade, valor: decimalDoLiteral(valor) };
   }, ocorrenciaBase.shape.quantidade),
 });
 

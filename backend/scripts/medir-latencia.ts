@@ -1,3 +1,5 @@
+import { observar } from './observacao.ts';
+import { versaoPrompt } from '../src/ia/prompt-builder.ts';
 import { performance } from 'node:perf_hooks';
 import { lerConfiguracao } from '../src/config/env.ts';
 import { lerCalibracao } from '../src/config/calibracao.ts';
@@ -10,7 +12,7 @@ if (process.env.RUN_REAL_TESTS !== '1') {
 }
 
 const config = lerConfiguracao(process.env, 'real');
-const provedor = criarGemini(config.chave!, config.GEMINI_GENERATION_MODEL, config.GEMINI_EMBEDDING_MODEL);
+const { provedor, contagem } = observar(criarGemini(config.chave!, config.GEMINI_GENERATION_MODEL, config.GEMINI_EMBEDDING_MODEL));
 const calibracao = lerCalibracao(config.GEMINI_GENERATION_MODEL, config.GEMINI_EMBEDDING_MODEL);
 const interpretar = () => criarInterpretador(provedor, config.GEMINI_EMBEDDING_MODEL, calibracao);
 const entrada = {
@@ -24,11 +26,11 @@ async function medir(frio: boolean) {
   const aquecido = interpretar();
   if (!frio) {
     try { await aquecido(entrada, 'preparacao', AbortSignal.timeout(12000)); }
-    catch { console.error('A preparação do cache falhou.'); }
+    catch { return { cache: 'aquecido', preparacao: 'falhou', tentativas: 0, sucessos: 0, p95Ms: null }; }
   }
   let tentativas = 0;
   let falhasSeguidas = 0;
-  for (let i = 0; i < 20 && falhasSeguidas < 3; i++) {
+  for (let i = 0; i < 20 && falhasSeguidas < 3 && !contagem.suspenso; i++) {
     tentativas++;
     const caso = frio ? interpretar() : aquecido;
     const inicio = performance.now();
@@ -45,13 +47,13 @@ async function medir(frio: boolean) {
   }
   const ordenados = tempos.toSorted((a, b) => a - b);
   return { cache: frio ? 'frio' : 'aquecido', planejadas: 20, tentativas, sucessos: tempos.length,
-    p95Ms: ordenados[Math.ceil(ordenados.length * .95) - 1] ?? null, erros };
+    p95Ms: ordenados[Math.ceil(ordenados.length * .95) - 1] ?? null, tempos, erros };
 }
 
 const alvo = process.argv[2];
 if (alvo && alvo !== 'frio' && alvo !== 'aquecido') throw new Error('Use frio ou aquecido.');
 const frio = alvo === 'aquecido' ? null : await medir(true);
-const aquecido = alvo === 'frio' ? null : await medir(false);
+const aquecido = alvo === 'frio' || contagem.suspenso || (frio && frio.tentativas < 20) ? null : await medir(false);
 console.log(JSON.stringify({ servicos: entrada.catalogo.length, ambiente: 'host, fronteira de serviço',
-  calibracaoAtiva: Boolean(calibracao), frio, aquecido }, null, 2));
+  versaoPrompt, contagem, calibracaoAtiva: Boolean(calibracao), frio, aquecido }, null, 2));
 if ([frio, aquecido].some(r => r && r.sucessos !== 20)) process.exitCode = 1;

@@ -27,3 +27,22 @@ test('decimal pt-BR do provedor se torna canônico sem dispensar a conferência 
   assert.equal(extraido.ocorrencias[0].quantidade.valor, '2.5');
   assert.ok(evidenciasValidas(dados.entrada.solicitacao, extraido.ocorrencias));
 });
+
+test('decimais equivalentes preservam m² literal e não autorizam conversão nem valor inventado', () => {
+  const { id: _id, correspondencia: _c, ...item } = dados.resposta.ocorrencias[0];
+  const extrair = (valor: unknown) => extracaoSchema.safeParse({
+    ocorrencias: [{ ...item, quantidade: { estado: 'explicita', valor } }],
+  });
+  for (const decimal of ['2.50', '2,50', '002.500']) {
+    const resultado = extrair(decimal);
+    assert.ok(resultado.success);
+    const [o] = resultado.data.ocorrencias;
+    assert.equal(o.quantidade.valor, '2.5');
+    assert.ok(evidenciasValidas(dados.entrada.solicitacao, [o]));
+    assert.equal(evidenciasValidas(dados.entrada.solicitacao, [{ ...o, unidadeSolicitada: 'm2' }]), false);
+  }
+  for (const valor of [2.5, '0,00', '1.234,50', '2e1', '-2.5']) assert.equal(extrair(valor).success, false);
+  const parcial = { ...item, quantidade: { estado: 'explicita', valor: '2' },
+    evidencia: { ...item.evidencia, quantidade: [7, 8] } };
+  assert.equal(evidenciasValidas(dados.entrada.solicitacao, extracaoSchema.parse({ ocorrencias: [parcial] }).ocorrencias), false);
+});

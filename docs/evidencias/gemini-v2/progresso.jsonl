@@ -1,0 +1,5 @@
+{"estrategia":"few-shot","caso":1,"geracoes":1,"embeddings":0,"consecutivas":1}
+{"estrategia":"few-shot","caso":2,"geracoes":2,"embeddings":2,"consecutivas":0}
+{"estrategia":"few-shot","caso":3,"geracoes":3,"embeddings":2,"consecutivas":1}
+{"estrategia":"few-shot","caso":4,"geracoes":4,"embeddings":2,"consecutivas":2}
+{"estrategia":"few-shot","caso":5,"geracoes":5,"embeddings":2,"consecutivas":3}

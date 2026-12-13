@@ -5,7 +5,7 @@ import { Platform, ScrollView } from 'react-native';
 import { Botao } from '@/components/orcamento/controles';
 import { ThemedText } from '@/components/themed-text';
 import { enderecoApi } from '@/services/endereco-api';
-import { cadastrarServicosAceite, verificarAceiteTresServicos } from '../../tests/integration/aceite-tres-servicos';
+import { cadastrarServicosAceite, verificarAceiteTresServicos, verificarPersistenciaAceite } from '../../tests/integration/aceite-tres-servicos';
 import { verificarFluxoMock } from '../../tests/integration/confirmacao.test';
 import { verificarCatalogo } from '../../tests/integration/sqlite-catalogo.test';
 import { verificarOrcamento } from '../../tests/integration/sqlite-orcamento.test';
@@ -28,7 +28,10 @@ export default function TestesSqlite() {
         const revisao = await openDatabaseAsync(nome, { useNewConnection: true });
         try { await verificarAceiteTresServicos(revisao, enderecoApi); }
         finally { await revisao.closeAsync(); }
-        saida.push('Três serviços recuperados do SQLite após reabrir o banco.');
+        const leitura = await openDatabaseAsync(nome, { useNewConnection: true });
+        try { await verificarPersistenciaAceite(leitura); }
+        finally { await leitura.closeAsync(); }
+        saida.push('Banco reaberto após salvar. Três itens, quantidades, unidades, preços e subtotais conferidos.');
         saida.push('Revisão e confirmação verificadas com o backend simulado.');
         saida.push('Total confirmado e persistido: R$ 847,50.');
       } else {

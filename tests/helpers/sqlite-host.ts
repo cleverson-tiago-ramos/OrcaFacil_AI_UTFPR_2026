@@ -1,8 +1,8 @@
 import { DatabaseSync } from 'node:sqlite';
 import type { ConexaoSql, ExecutorSql, ValorSql } from '../../src/database/tipos.ts';
 
-export function prepararSqliteHost() {
-  const sqlite = new DatabaseSync(':memory:');
+export function prepararSqliteHost(caminho = ':memory:') {
+  const sqlite = new DatabaseSync(caminho);
   const ponte: ConexaoSql = {
     async execAsync(sql: string) { sqlite.exec(sql); },
     async getFirstAsync<T>(sql: string, ...args: ValorSql[]) { return (sqlite.prepare(sql).get(...args) ?? null) as T | null; },

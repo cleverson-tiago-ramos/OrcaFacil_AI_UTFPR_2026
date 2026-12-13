@@ -43,6 +43,15 @@ export function associar(item: ItemRevisao, snapshot: ServiceSnapshot): ItemRevi
   };
 }
 
+export function reincluir(item: ItemRevisao): ItemRevisao {
+  return {
+    ...item,
+    snapshot: null,
+    unidade: item.unidadeAssumida ? null : item.unidade,
+    unidadeAssumida: false,
+  };
+}
+
 export function criarItem(o: Ocorrencia, candidatos: string[]): ItemRevisao {
   return {
     id: o.id, trecho: o.trecho, contexto: o.contexto, candidatos,
@@ -74,12 +83,13 @@ export function analisarItem(item: ItemRevisao): { pendencias: string[]; subtota
 
 export function analisarProposta(itens: ItemRevisao[], confirmou = false) {
   const linhas = itens.map(analisarItem);
-  const pendente = !itens.length || linhas.some(l => l.pendencias.length > 0);
+  const itensPendentes = linhas.filter(l => l.pendencias.length > 0).length;
+  const pendente = !itens.length || itensPendentes > 0;
   try {
     const soma = total(linhas.flatMap(l => l.subtotalCentavos ?? []));
-    return { podeConfirmar: !pendente, totalParcialCentavos: pendente ? soma : null, totalCentavos: pendente ? null : soma,
+    return { itensPendentes, podeConfirmar: !pendente, totalParcialCentavos: pendente ? soma : null, totalCentavos: pendente ? null : soma,
       estadoConfirmacaoHumana: confirmou && !pendente ? 'confirmada' as const : 'aguardando' as const, erro: null };
   } catch {
-    return { podeConfirmar: false, totalParcialCentavos: null, totalCentavos: null, estadoConfirmacaoHumana: 'aguardando' as const, erro: 'Total acima do limite.' };
+    return { itensPendentes, podeConfirmar: false, totalParcialCentavos: null, totalCentavos: null, estadoConfirmacaoHumana: 'aguardando' as const, erro: 'Total acima do limite.' };
   }
 }

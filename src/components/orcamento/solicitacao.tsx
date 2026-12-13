@@ -1,3 +1,4 @@
+import { Sparkles } from 'lucide-react-native';
 import { Link } from 'expo-router';
 import { View, StyleSheet } from 'react-native';
 import { Campo, Botao } from './controles';
@@ -14,7 +15,7 @@ export function Solicitacao({ texto, editar, gerar, carregando, catalogoVazio, i
       <ThemedText>Cadastre pelo menos um serviço para gerar uma proposta.</ThemedText>
       <Link href={{ pathname: "/servicos", params: { origem: "orcamento" } }} push asChild><ThemedText accessibilityRole="link" style={styles.link}>Abrir cadastro de serviços</ThemedText></Link>
     </> : null}
-    <Botao titulo="Gerar proposta" agir={gerar} bloqueado={carregando || indisponivel || catalogoVazio || !texto.trim()} />
+    <Botao icone={Sparkles} titulo="Gerar proposta" agir={gerar} bloqueado={carregando || indisponivel || catalogoVazio || !texto.trim()} />
   </View>;
 }
 const styles = StyleSheet.create({

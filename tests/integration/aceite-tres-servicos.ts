@@ -43,8 +43,21 @@ export async function verificarAceiteTresServicos(db: ConexaoSql, url: string) {
     throw new Error('Subtotais ou total divergentes no teste de aceite.');
   }
   await gravarOrcamento(db, confirmado);
+}
+
+export async function verificarPersistenciaAceite(db: ConexaoSql) {
   const salvo = await db.getFirstAsync<{ total_centavos: number }>(
-    'SELECT total_centavos FROM orcamentos WHERE id = ?', confirmado.id,
+    'SELECT total_centavos FROM orcamentos WHERE id = ?', 'aceite-84750',
   );
   if (salvo?.total_centavos !== 84750) throw new Error('O total confirmado não foi recuperado do SQLite.');
+  const linhas = await db.getAllAsync<{
+    servico_id: string; quantidade: string; unidade: string; preco_centavos: number; subtotal_centavos: number;
+  }>('SELECT servico_id, quantidade, unidade, preco_centavos, subtotal_centavos FROM itens_orcamento WHERE orcamento_id = ? ORDER BY ordem', 'aceite-84750');
+  const valores = linhas.map(i => [i.servico_id, i.quantidade, i.unidade, i.preco_centavos, i.subtotal_centavos]);
+  const esperado = [
+    ['pintura', '2.5', 'm²', 2500, 6250],
+    ['tomada', '3', 'un', 4500, 13500],
+    ['piso', '10', 'm²', 6500, 65000],
+  ];
+  if (JSON.stringify(valores) !== JSON.stringify(esperado)) throw new Error('Itens divergentes após reabrir o SQLite.');
 }

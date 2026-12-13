@@ -46,10 +46,11 @@ export async function verificarAceiteTresServicos(db: ConexaoSql, url: string) {
 }
 
 export async function verificarPersistenciaAceite(db: ConexaoSql) {
-  const salvo = await db.getFirstAsync<{ total_centavos: number }>(
-    'SELECT total_centavos FROM orcamentos WHERE id = ?', 'aceite-84750',
+  const salvo = await db.getFirstAsync<{ total_centavos: number; origem: string }>(
+    'SELECT total_centavos, origem FROM orcamentos WHERE id = ?', 'aceite-84750',
   );
   if (salvo?.total_centavos !== 84750) throw new Error('O total confirmado não foi recuperado do SQLite.');
+  if (salvo.origem !== 'inteligente') throw new Error('A seleção manual alterou a origem da proposta inteligente.');
   const linhas = await db.getAllAsync<{
     servico_id: string; quantidade: string; unidade: string; preco_centavos: number; subtotal_centavos: number;
   }>('SELECT servico_id, quantidade, unidade, preco_centavos, subtotal_centavos FROM itens_orcamento WHERE orcamento_id = ? ORDER BY ordem', 'aceite-84750');

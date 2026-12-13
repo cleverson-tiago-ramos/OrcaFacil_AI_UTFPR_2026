@@ -1,0 +1,248 @@
+[
+  {
+    "categoria": "inequivoca",
+    "entrada": {
+      "solicitacao": "Pintar 2 m²",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Pintar",
+          "descricao": "Pintura de parede"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "inequivoca",
+    "entrada": {
+      "solicitacao": "Instalar 3 tomadas",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Instalação de tomada",
+          "descricao": "Montagem de ponto elétrico"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "proximos",
+    "entrada": {
+      "solicitacao": "Pintar 2 m² de fachada",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Pintura externa",
+          "descricao": "Pintura de fachada"
+        },
+        {
+          "ref": "s2",
+          "nome": "Pintura interna",
+          "descricao": "Paredes de dentro"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "proximos",
+    "entrada": {
+      "solicitacao": "Trocar 2 tomadas queimadas",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Substituição de tomada",
+          "descricao": "Troca de tomada existente"
+        },
+        {
+          "ref": "s2",
+          "nome": "Instalação de tomada",
+          "descricao": "Criação de ponto novo"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "ambigua",
+    "entrada": {
+      "solicitacao": "Pintar 2 m²",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Pintura externa",
+          "descricao": "Fachada"
+        },
+        {
+          "ref": "s2",
+          "nome": "Pintura interna",
+          "descricao": "Quarto"
+        }
+      ]
+    },
+    "esperado": [
+      "ambigua"
+    ]
+  },
+  {
+    "categoria": "ambigua",
+    "entrada": {
+      "solicitacao": "Instalar 1 tomada",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Tomada 10 A",
+          "descricao": "Ponto elétrico"
+        },
+        {
+          "ref": "s2",
+          "nome": "Tomada 20 A",
+          "descricao": "Ponto elétrico"
+        }
+      ]
+    },
+    "esperado": [
+      "ambigua"
+    ]
+  },
+  {
+    "categoria": "inexistente",
+    "entrada": {
+      "solicitacao": "Lavar 2 janelas",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Pintura interna",
+          "descricao": "Parede"
+        }
+      ]
+    },
+    "esperado": [
+      "inexistente"
+    ]
+  },
+  {
+    "categoria": "inexistente",
+    "entrada": {
+      "solicitacao": "Cortar 2 árvores",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Instalação de tomada",
+          "descricao": "Elétrica"
+        }
+      ]
+    },
+    "esperado": [
+      "inexistente"
+    ]
+  },
+  {
+    "categoria": "sinonimo",
+    "entrada": {
+      "solicitacao": "Repintar 2 m²",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Pintura de parede",
+          "descricao": "Renovação da pintura"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "sinonimo",
+    "entrada": {
+      "solicitacao": "Colocar 1 ponto de energia",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Instalação de tomada",
+          "descricao": "Ponto de energia"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "digitacao",
+    "entrada": {
+      "solicitacao": "Pintarra 3 m²",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Pintar",
+          "descricao": "Pintura de parede"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "digitacao",
+    "entrada": {
+      "solicitacao": "Instalar 1 tomdaa",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Instalação de tomada",
+          "descricao": "Montagem de tomada"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "multiplas",
+    "entrada": {
+      "solicitacao": "Pintar 2 m² e pintar 3 m²",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Pintura",
+          "descricao": "Parede"
+        }
+      ]
+    },
+    "esperado": [
+      "s1",
+      "s1"
+    ]
+  },
+  {
+    "categoria": "multiplas",
+    "entrada": {
+      "solicitacao": "Instalar 2 tomadas e instalar 3 tomadas",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Instalação de tomada",
+          "descricao": "Montagem elétrica"
+        }
+      ]
+    },
+    "esperado": [
+      "s1",
+      "s1"
+    ]
+  }
+]

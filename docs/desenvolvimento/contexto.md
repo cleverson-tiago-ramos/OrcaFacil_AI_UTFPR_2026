@@ -10,3 +10,7 @@ Use a [constituição](../../.specify/memory/constitution.md), a [especificaçã
 | Teste e fechamento | [Roteiro rastreável](../../specs/001-orcamento-inteligente/quickstart.md) e [validação local](validacao.md). |
 
 As Skills do Spec Kit conduzem as etapas. A [Skill de orçamento inteligente](../../.agents/skills/orcamento-inteligente/SKILL.md) concentra invariantes do domínio e seleção de contexto durante a execução, preservando as fontes canônicas. Registre decisões que afetem várias camadas na documentação técnica e cite o requisito afetado.
+
+## MCP
+
+O MCP de documentação do Gemini foi avaliado como instrumento opcional de consulta. A implementação usou as referências oficiais do SDK diretamente e manteve a documentação e o código como fontes de trabalho. A instalação de um servidor MCP pode ser retomada se houver necessidade recorrente de consulta. O produto não depende dessa integração.

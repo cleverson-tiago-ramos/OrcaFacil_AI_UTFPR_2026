@@ -1,0 +1,166 @@
+{
+  "entrada": {
+    "solicitacao": "Pintar 2,5 m² na cozinha e revisar a tomada da sala",
+    "catalogo": [
+      {
+        "ref": "s1",
+        "nome": "Pintura interna",
+        "descricao": "Pintura de parede"
+      }
+    ]
+  },
+  "resposta": {
+    "requisicaoId": "r1",
+    "ocorrencias": [
+      {
+        "id": "o1",
+        "servicoSolicitado": "Pintar",
+        "trecho": "Pintar 2,5 m² na cozinha",
+        "quantidade": {
+          "estado": "explicita",
+          "valor": "2.5"
+        },
+        "unidadeSolicitada": "m²",
+        "estadoUnidade": "explicita",
+        "contexto": "na cozinha",
+        "evidencia": {
+          "ocorrencia": [
+            0,
+            24
+          ],
+          "servico": [
+            0,
+            6
+          ],
+          "quantidade": [
+            7,
+            10
+          ],
+          "unidade": [
+            11,
+            13
+          ],
+          "contexto": [
+            14,
+            24
+          ]
+        },
+        "correspondencia": {
+          "estado": "inequivoca",
+          "candidatos": [
+            "s1"
+          ]
+        }
+      },
+      {
+        "id": "o2",
+        "servicoSolicitado": "revisar a tomada",
+        "trecho": "revisar a tomada da sala",
+        "quantidade": {
+          "estado": "ausente",
+          "valor": null
+        },
+        "unidadeSolicitada": null,
+        "estadoUnidade": "ausente",
+        "contexto": "da sala",
+        "evidencia": {
+          "ocorrencia": [
+            27,
+            51
+          ],
+          "servico": [
+            27,
+            43
+          ],
+          "quantidade": null,
+          "unidade": null,
+          "contexto": [
+            44,
+            51
+          ]
+        },
+        "correspondencia": {
+          "estado": "inexistente",
+          "candidatos": []
+        }
+      }
+    ]
+  },
+  "invalida": {
+    "requisicaoId": "r1",
+    "ocorrencias": [
+      {
+        "id": "o1",
+        "servicoSolicitado": "Pintar",
+        "trecho": "Pintar 2,5 m² na cozinha",
+        "quantidade": {
+          "estado": "explicita",
+          "valor": "99"
+        },
+        "unidadeSolicitada": "m²",
+        "estadoUnidade": "explicita",
+        "contexto": "na cozinha",
+        "evidencia": {
+          "ocorrencia": [
+            0,
+            24
+          ],
+          "servico": [
+            0,
+            6
+          ],
+          "quantidade": [
+            7,
+            10
+          ],
+          "unidade": [
+            11,
+            13
+          ],
+          "contexto": [
+            14,
+            24
+          ]
+        },
+        "correspondencia": {
+          "estado": "inequivoca",
+          "candidatos": [
+            "s1"
+          ]
+        }
+      },
+      {
+        "id": "o2",
+        "servicoSolicitado": "revisar a tomada",
+        "trecho": "revisar a tomada da sala",
+        "quantidade": {
+          "estado": "ausente",
+          "valor": null
+        },
+        "unidadeSolicitada": null,
+        "estadoUnidade": "ausente",
+        "contexto": "da sala",
+        "evidencia": {
+          "ocorrencia": [
+            27,
+            51
+          ],
+          "servico": [
+            27,
+            43
+          ],
+          "quantidade": null,
+          "unidade": null,
+          "contexto": [
+            44,
+            51
+          ]
+        },
+        "correspondencia": {
+          "estado": "inexistente",
+          "candidatos": []
+        }
+      }
+    ]
+  }
+}

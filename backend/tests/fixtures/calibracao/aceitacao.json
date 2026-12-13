@@ -1,0 +1,285 @@
+[
+  {
+    "categoria": "inequivoca",
+    "entrada": {
+      "solicitacao": "Dedetizar 2 cômodos",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Dedetização",
+          "descricao": "Controle de pragas"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "inequivoca",
+    "entrada": {
+      "solicitacao": "Montar 3 prateleiras",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Montagem de prateleira",
+          "descricao": "Fixação de prateleiras na parede"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "inequivoca",
+    "entrada": {
+      "solicitacao": "Limpar 2 calhas",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Limpeza de calhas",
+          "descricao": "Remoção de detritos de calhas"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "proximos",
+    "entrada": {
+      "solicitacao": "Desentupir 1 pia de cozinha",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Desentupimento de pia",
+          "descricao": "Escoamento da pia"
+        },
+        {
+          "ref": "s2",
+          "nome": "Desentupimento de ralo",
+          "descricao": "Escoamento do ralo"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "proximos",
+    "entrada": {
+      "solicitacao": "Higienizar 1 tapete de lã",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Higienização de tapete",
+          "descricao": "Limpeza de tapetes"
+        },
+        {
+          "ref": "s2",
+          "nome": "Higienização de sofá",
+          "descricao": "Estofados"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "ambigua",
+    "entrada": {
+      "solicitacao": "Higienizar 1 tecido",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Higienização de tapete",
+          "descricao": "Tecido"
+        },
+        {
+          "ref": "s2",
+          "nome": "Higienização de sofá",
+          "descricao": "Tecido"
+        }
+      ]
+    },
+    "esperado": [
+      "ambigua"
+    ]
+  },
+  {
+    "categoria": "ambigua",
+    "entrada": {
+      "solicitacao": "Desentupir 1 saída de água",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Desentupimento de pia",
+          "descricao": "Saída de água"
+        },
+        {
+          "ref": "s2",
+          "nome": "Desentupimento de ralo",
+          "descricao": "Saída de água"
+        }
+      ]
+    },
+    "esperado": [
+      "ambigua"
+    ]
+  },
+  {
+    "categoria": "inexistente",
+    "entrada": {
+      "solicitacao": "Afiar 1 lâmina",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Limpeza de calhas",
+          "descricao": "Limpeza externa"
+        }
+      ]
+    },
+    "esperado": [
+      "inexistente"
+    ]
+  },
+  {
+    "categoria": "inexistente",
+    "entrada": {
+      "solicitacao": "Ajustar 1 relógio",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Dedetização",
+          "descricao": "Controle de insetos"
+        }
+      ]
+    },
+    "esperado": [
+      "inexistente"
+    ]
+  },
+  {
+    "categoria": "sinonimo",
+    "entrada": {
+      "solicitacao": "Eliminar 1 infestação",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Dedetização",
+          "descricao": "Controle de pragas e insetos"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "sinonimo",
+    "entrada": {
+      "solicitacao": "Desobstruir 1 pia",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Desentupimento de pia",
+          "descricao": "Regularização do escoamento"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "sinonimo",
+    "entrada": {
+      "solicitacao": "Lavar 1 carpete",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Higienização de tapete",
+          "descricao": "Lavagem de carpetes"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "digitacao",
+    "entrada": {
+      "solicitacao": "Limapr 1 calha",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Limpeza de calhas",
+          "descricao": "Retirada de detritos"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "digitacao",
+    "entrada": {
+      "solicitacao": "Higienizar 1 tpaete",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Higienização de tapete",
+          "descricao": "Lavagem"
+        }
+      ]
+    },
+    "esperado": [
+      "s1"
+    ]
+  },
+  {
+    "categoria": "multiplas",
+    "entrada": {
+      "solicitacao": "Desentupir 1 pia e limpar 2 calhas",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Desentupimento de pia",
+          "descricao": "Escoamento"
+        },
+        {
+          "ref": "s2",
+          "nome": "Limpeza de calhas",
+          "descricao": "Limpeza externa"
+        }
+      ]
+    },
+    "esperado": [
+      "s1",
+      "s2"
+    ]
+  },
+  {
+    "categoria": "multiplas",
+    "entrada": {
+      "solicitacao": "Dedetizar 2 cômodos e dedetizar 1 depósito",
+      "catalogo": [
+        {
+          "ref": "s1",
+          "nome": "Dedetização",
+          "descricao": "Controle de insetos"
+        }
+      ]
+    },
+    "esperado": [
+      "s1",
+      "s1"
+    ]
+  }
+]

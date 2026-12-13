@@ -47,7 +47,7 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit && tsc --project tests/tsconfig.json",
-    "test": "node --test 'tests/unit/**/*.test.ts'",
+    "test": "node --test 'tests/unit/**/*.test.ts' tests/integration/criacao-inteligente.test.ts tests/integration/recuperacao-geracao.test.ts tests/integration/descarte-proposta.test.ts",
     "validate": "node scripts/validate.mjs"
   },
   "private": true

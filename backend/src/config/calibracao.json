@@ -1,0 +1,15 @@
+{
+  "aprovado": false,
+  "geracao": "gemini-3.5-flash-lite",
+  "embedding": "gemini-embedding-2",
+  "versao": "v1",
+  "dimensoes": 768,
+  "estrategia": "few-shot",
+  "parametros": {
+    "piso": 0.1,
+    "limiar": 0.7,
+    "margem": 0.03
+  },
+  "cobertura": 0.2,
+  "incorretas": 0
+}

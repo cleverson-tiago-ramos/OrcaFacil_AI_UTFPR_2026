@@ -1,10 +1,13 @@
 import { criarAplicacao } from './app.ts';
+import { lerCalibracao } from './config/calibracao.ts';
+import { lerConfiguracao } from './config/env.ts';
+import { criarGemini } from './ia/gemini-provider.ts';
 
-const porta = Number(process.env.PORT ?? '3000');
-if (!Number.isInteger(porta) || porta < 1 || porta > 65535) {
-  throw new Error('PORT deve ser um inteiro entre 1 e 65535.');
-}
+const config = lerConfiguracao(process.env, 'real');
+if (!config.chave) throw new Error('Chave Gemini não configurada.');
+const provedor = criarGemini(config.chave, config.GEMINI_GENERATION_MODEL, config.GEMINI_EMBEDDING_MODEL);
+const calibracao = lerCalibracao(config.GEMINI_GENERATION_MODEL, config.GEMINI_EMBEDDING_MODEL);
 
-criarAplicacao().listen(porta, () => {
-  console.log(`Backend local em execução na porta ${porta}.`);
+criarAplicacao({ provedor, versao: config.GEMINI_EMBEDDING_MODEL, calibracao }).listen(config.PORT, () => {
+  console.log(`Backend real em execução na porta ${config.PORT}.`);
 });

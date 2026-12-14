@@ -1,8 +1,10 @@
 # Tarefas da gestão de orçamentos
 
+[Aceite nativo de 14/12/2026](../../docs/evidencias/nativo-14a6920/README.md) · [Retorno e rolagem no XCTest](../../docs/evidencias/nativo-14a6920/retorno-ios.txt) · [Critérios e limites](../../docs/evidencias/nativo-14a6920/acessibilidade.md) · 44 de 47 concluídas. T035 comprovada nos dois sistemas. T044 e T045 parciais. Faltam escuta no Pixel e cobertura operacional completa. O VoiceOver físico está indisponível. T047 depende de ambas.
+
 [Especificação](spec.md) · [Plano](plan.md) · [Pesquisa](research.md) · [Modelo](data-model.md) · [Contratos](contracts/interfaces.md) · [Roteiro A–I](quickstart.md)
 
-[Auditoria de 13/12/2026](../../docs/evidencias/002-aceite.md) · 44 de 47 concluídas. T044, T045 e T047 em aberto.
+[Auditoria de 13/12/2026](../../docs/evidencias/002-aceite.md)
 
 ## Convenções de execução
 

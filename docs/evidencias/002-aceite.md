@@ -27,11 +27,13 @@ Para as tarefas verificadas no host vale o ambiente e o comando da [regressão](
 
 | Requisitos | Critérios | Cobertura e limite |
 |---|---|---|
-| RF-001, RF-002, RF-003, RF-004 | CS-001, CS-002 | Manual de R$ 847,50 e duas linhas de R$ 5,01 no host, Android e iOS. Falta ensaio offline completo nas plataformas. |
-| RF-005, RF-006, RF-007 | CS-003, CS-004 | Migração, origens, snapshots, busca e ordenação no host. |
-| RF-008, RF-009 | CS-003, CS-006 | Soma de R$ 1.695,00 e cinco recentes no host. Atalhos visíveis no iOS. |
-| RF-010, RF-011 | CS-005, CS-007 | Recebimento local e quatro páginas nas duas plataformas. Falhas com dublês. Falta concluir cenários por origem. |
-| RF-012, RF-013 | CS-006 | Componentes e contraste revisados. Faltam leitores de tela e matriz completa por plataforma. |
-| RF-014 | CS-007 | Fluxos locais e regressão com mock separados. Falta ensaio nativo integral sem rede. |
+| RF-001, RF-002, RF-003, RF-004 | CS-001, CS-002 | Manual de R$ 847,50 e duas linhas de R$ 5,01 no host, Android e iOS. Modo avião no Android com Metro via ADB. Falta partida autônoma offline no iOS. |
+| RF-005, RF-006, RF-007 | CS-003, CS-004 | Migração, origens, snapshots e busca no host e nos dois sistemas. Ordenação e desempate cobertos no host. |
+| RF-008, RF-009 | CS-003, CS-006 | Soma de R$ 1.695,00 e limite de cinco recentes verificados no host e nas duas plataformas. |
+| RF-010, RF-011 | CS-005, CS-007 | Recebimento local e quatro páginas nas duas plataformas. Falhas com dublês. Reemissão inteligente em outra data recebida offline no Android. Verificar recuperação do cache e equivalência por origem no iOS. |
+| RF-012, RF-013 | CS-006 | Componentes e contraste revisados. Falta escuta com os dois leitores e a matriz completa por plataforma. |
+| RF-014 | CS-007 | Fluxos locais e regressão com mock separados. Falta comprovar a sessão completa sem rede no iOS. |
 
 A cobertura indica rastreabilidade. O aceite integral continua aberto. Separadamente, a [001](../../specs/001-orcamento-inteligente/tasks.md) mantém T050 e T051 para calibração e latência reais e T053 e T054 para ensaios nativos. A associação automática permanece desabilitada.
+
+[Atualização de 14/12 com resultados por critério e limitações da escuta](nativo-14a6920/acessibilidade.md)

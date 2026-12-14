@@ -15,3 +15,9 @@ Uma [prévia com um item sintético](ios-previa-revisao.png) mostrou o cabeçalh
 ## Retomada em 14a6920 · 13/12/2026
 
 iPhone 17 no simulador iOS 26.5. [SQLite](nativo-14a6920/i-1.png), [três serviços com mock](nativo-14a6920/i-aceite.png) e [falhas sem nova gravação](nativo-14a6920/i-erros.png). O XCTest digitou “Pintar 2,5 m²”, gerou proposta simulada e verificou o botão bloqueado com [uma pendência](nativo-14a6920/i-pendente.png). A escolha explícita de pintura liberou o [total de R$ 62,50](nativo-14a6920/i-associado.png). Essa proposta não foi salva. T054 permanece aberta para o roteiro com VoiceOver em aparelho. [Procedimento humano](nativo-14a6920/README.md#procedimento-humano).
+
+## Complemento de 14/12/2026
+
+O XCTest confirmou o rótulo acessível do alerta de resposta inválida, a retenção do texto, a ausência de confirmação e a nova tentativa disponível. [Alerta e diagnóstico](nativo-14a6920/auditoria.txt). Falta ouvir o anúncio real.
+
+[Atualização de 14/12 com resultados por critério e limitações da escuta](nativo-14a6920/acessibilidade.md)

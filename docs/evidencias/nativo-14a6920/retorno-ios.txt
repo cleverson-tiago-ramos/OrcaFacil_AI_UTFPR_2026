@@ -1,0 +1,11 @@
+ALVO lista Orçamento Manual, 13/12/2026 · 22:31, R$ 847,50, ID 9a2753d2d49620e6eb5e34ebdb51a711 enabled=true hittable=true hasFocus=false
+    t =     2.26s Tap "Orçamento Manual, 13/12/2026 · 22:31, R$ 847,50, ID 9a2753d2d49620e6eb5e34ebdb51a711" Button
+ALVO detalhe Compartilhar PDF enabled=true hittable=true hasFocus=false
+    t =     5.20s Tap "Compartilhar PDF" Button
+    t =     8.72s Tap Application 'host.exp.Exponent'[0.50, 0.08]
+ALVO retornoPDF Compartilhar PDF enabled=true hittable=true hasFocus=false
+    t =    12.22s Tap "BackButton" Button
+ALVO retornoLista Orçamento Manual, 13/12/2026 · 22:31, R$ 847,50, ID 9a2753d2d49620e6eb5e34ebdb51a711 enabled=true hittable=true hasFocus=false
+** TEST SUCCEEDED **
+ALVO ampliado Orçamento Inteligente, 13/12/2026 · 22:30, R$ 847,50, ID aceite-84750 hittable=true
+** TEST SUCCEEDED **

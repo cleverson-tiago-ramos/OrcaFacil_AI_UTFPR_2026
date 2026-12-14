@@ -1,0 +1,64 @@
+# Aceite nativo integrado · 13 e 14/12/2026
+
+Os arquivos com prefixo `a-` são do Pixel 8 ARM64, Android 16, API 36.1. Os com `i-` são do iPhone 17 simulado, iOS 26.5. A rodada de 13/12 partiu de `14a6920` e inclui as correções publicadas em `d244b9c`. A retomada em 14/12 partiu de `9af4362`. As [tarefas 001](../../../specs/001-orcamento-inteligente/tasks.md) e [002](../../../specs/002-gestao-orcamentos/tasks.md) registram o estado de aceite.
+
+## Situação em 14/12/2026
+
+99 de 106 tarefas concluídas (93,40%). Consulte a [matriz de acessibilidade](acessibilidade.md) para distinguir os resultados aprovados, parciais e não executados. A apresentação com mock e a preparação do APK Android podem prosseguir. O aceite integrado permanece aberto.
+
+O [ensaio de foco e rolagem](retorno-ios.txt) confirmou a disponibilidade dos controles no retorno. O foco segue sem comprovação.
+
+## Como foram obtidas as evidências
+
+Expo Go com Metro local, cópia temporária do projeto e nome de banco exclusivo. O mock do backend e o Metro usaram portas próprias. Os roteiros internos de desenvolvimento usaram bancos de ensaio, dados sintéticos e as funções do domínio. Instrumentação adicional na cópia temporária acionou os casos de erro, aritmética, filtros e entrega do PDF simples. Não há rotas novas na aplicação distribuída. Os testes de interface usaram ADB e um projeto externo de XCTest. Uma captura da suíte nativa atesta a execução programática das verificações exibidas, sem provar um gesto humano ou anúncio audível.
+
+| Cenário | Android | iOS | Alcance |
+|---|---|---|---|
+| Base vazia e catálogo | [Início](a-atual.png) e [suíte](a-1.png) | [Início](i-atual.png) e [edição](i-editado.png) | Cadastro e alteração de preço de R$ 10,01 para R$ 12,00 por repositório. No iOS também houve cadastro e edição na interface. |
+| Migração e persistência | [SQLite](a-1.png) e [reabertura](a-apos.png) | [SQLite](i-1.png) e [painel após reinício](i-painel.png) | v1 para v2, FK, idempotência, rollback e snapshots. O ID abreviado do manual reaparece após encerrar o processo. |
+| Manual | [Itens](a-item10.png), [diálogo](a-dialogo.png), [salvo](a-salvo.png) | [Itens](i-revisao.png), [diálogo](i-dialogo.png), [salvo](i-salvo.png) | Cancelamento seguido de confirmação por automação. Pintura R$ 62,50, tomada R$ 135,00 e piso R$ 650,00. |
+| Inteligente | [Aceite](a-aceite.png) | [Aceite](i-aceite.png), [pendência](i-pendente.png) e [escolha](i-associado.png) | Três serviços e R$ 847,50 após revisão programática e reabertura. A prova de interface com um item no iOS liberou R$ 62,50 após seleção, sem salvar. |
+| Guardrails | [Rejeições](a-erros.png) | [Rejeições](i-erros.png) e [alerta na interface](i-erro-interface.png) | Resposta inválida, indisponibilidade e prazo pelo [mock](mock.txt). Privacidade bloqueada no cliente. Dois orçamentos e 169.500 centavos mantidos. |
+| Valores e snapshots | [Ensaios](a-local.png) | [Ensaios](i-local.png) | 0,5 e 0.5 a R$ 10,01 resultaram em duas linhas de R$ 5,01. Zero e fração proibida bloqueados. Reajuste preservou R$ 200,00 na seleção anterior e deu R$ 240,00 após reinclusão. Exclusão não alterou o histórico. |
+| Histórico e painel | [Manual filtrado](a-busca.png), [indicadores](a-ampliado.png) | [Histórico](i-historico.png), [busca e origem](i-aplicado.png), [indicadores](i-painel.png) | Busca sem acentos, ID parcial, símbolos, origem e período no ensaio programático. Seis confirmações produziram cinco recentes. Na base de interface há duas confirmações somando R$ 1.695,00. O cadastro extra explica o quarto serviço no iOS. |
+| Documentos | [Manual](a-gerado.png) e [inteligente](a-modelo.png) | [Manual](i-gerado.png) e [inteligente](i-modelo.png) | Geração local nas duas origens. [T035 e verificação de páginas](../002-paginacao.md). |
+| Compartilhamento | [Seletor](a-lista-multipagina.png), [simples](simples.pdf), [longo](multipagina.pdf) | [Seletor](i-compartilhar.png), [recebido](ios-recebido.pdf), [retorno](i-retorno.png), [cancelamento](i-cancelado.png) | Android recebeu via ACTION_SEND em receptor temporário sem permissão de internet. No iOS, Arquivos em No Meu iPhone. O PDF longo do iOS e o original no cache tinham o mesmo SHA-256, `caef880e36b6ec46471383fa1c85e54dd5198d0341ace1d7ba0c6c8c6bb67d1a`. |
+| Uso local | [Rádios desligados](radio.txt), [ensaio](a-offline.png) e [PDF](a-gerado.png) | [Detalhe local](i-cancelado.png) | Android em modo avião sem rede padrão, com Metro via ADB. No iOS foi possível operar sem backend. O simulador compartilha a conexão do host. Faltou demonstrar isolamento total da rede no iOS. |
+| Fontes | [Painel](a-ampliado.png), [histórico](a-ampliadoLista.png), [manual](a-ampliadoManual.png) | [Antes](i-grande.png), [depois](i-ampliado.png), [histórico](i-ampliadoLista.png) | Android com escala 2,0. No iOS, Dynamic Type accessibility-extra-large. A categoria iOS não certifica uma razão exata de 200%. |
+| Foco e leitura | [Serviço ativo](talkback.txt) e [foco](a-voz.png) | [Execuções XCTest](xctest.txt) | A ativação e o contorno de foco não comprovam o anúncio nem a ordem de leitura. O participante ainda não realizou a escuta. |
+
+### Limitações da automação
+
+No iOS, o primeiro teste de cadastro gravou o nome com caracteres fora de ordem e não encontrou o botão esperado. A [captura](i-cadcheck.png) documenta a divergência. O ensaio de edição corrigiu o nome com entrada espaçada e verificou a persistência visual. No Android, a introdução do teclado para caneta interceptou texto em tentativas de automação. A busca por nome e origem na interface ficou comprovada no iOS. No Android a captura da interface prova o filtro de origem, e a busca literal foi exercitada na suíte.
+
+A auditoria do XCTest no histórico em 13/12 registrou dois avisos, “Label not human-readable” para `gearshape.fill` e “Potentially inaccessible text” sem elemento identificado. O teste coletava os avisos sem falhar. É preciso verificar o primeiro fora da sobreposição de ferramentas do Expo Go e localizar o segundo com o leitor. Não se atribuiu automaticamente nenhum dos dois ao aplicativo.
+
+## Retomada de 14/12/2026
+
+O primeiro XCTest de rejeição do dia anterior não obteve foco de teclado. Em 14/12, o teste enviou “Pintar” ao mock inválido e conferiu o valor retido e a ausência da confirmação. A consulta por texto estático falhou. A inspeção do alerta agrupado e a repetição da asserção pela árvore de acessibilidade localizaram o rótulo completo e a ação habilitada de nova tentativa. Ver [captura](i-erro-interface.png) e [extrato do XCTest](auditoria.txt).
+
+O Pixel foi iniciado em modo descartável. A primeira automação perdeu a árvore de acessibilidade e o Expo Go apresentou um aviso de aplicativo sem resposta. Após reiniciar o Expo Go, o painel recuperou as duas confirmações e o total de R$ 1.695,00. O incidente não foi atribuído a uma causa sem evidência. A entrada por caneta foi desativada apenas nesse AVD temporário. A API simulou uma [resposta inválida no Android](a-erro14.png). O campo reteve “pintar”, a tela exibiu a mensagem de erro e Tentar novamente, sem cartão de revisão ou confirmação.
+
+Para simular largura de tablet no Pixel, foi usada a resolução 1080 × 2400 com densidade lógica de 160 dpi e escala de fonte 2,0. Capturas do [painel](a-ampla14.png), [histórico](a-listagrande14.png), [manual](a-manualgrande14.png) e [inteligente](a-inteligente14.png) mostram as ações iniciais e os rótulos. A largura foi simulada, sem certificação de tablet físico, teclado em todos os estados ou iPad.
+
+A retomada não alterou o aplicativo publicado nem fez chamadas reais ao Gemini. A parte humana não foi executada. T053, T054, T044 e T045 permanecem parciais. T047 depende do aceite das duas plataformas. T050 e T051 permanecem em protocolo separado.
+
+### Verificações complementares
+
+- O [percurso por Tab](foco-android.txt) no erro simulado passou pelo campo do pedido, Gerar proposta, alerta textual e Tentar novamente, retornando ao campo. Esta é a ordem de teclado, sem inferência sobre a fala do TalkBack.
+- No Pixel [sem rede padrão](rede14.txt), o orçamento inteligente de ID `aceite-84750` foi [reemitido](a-reemissao14.png). O [cancelamento](a-cancelou14.png) retornou ao detalhe. A automação inicial não encontrou o receptor. Após abrir novamente o [seletor](a-compartilhar14.png), o destino de teste Aceite PDF recebeu um [arquivo de uma página](inteligente14.pdf). A leitura do arquivo privado do receptor pelo ADB e PDFKit confirmou o ID, confirmação em 13/12, emissão em 14/12, subtotais de R$ 62,50, R$ 135,00 e R$ 650,00 e total de R$ 847,50. Nenhum envio externo.
+- [Validação local e exportação](validacao.txt) com 39 testes da aplicação e 17 do backend, 20 verificações do Expo Doctor e pacote JavaScript Android gerado. O repositório não contém perfil de APK em `eas.json` nem identificador `expo.android.package` explícito em `app.json`. Não houve compilação, assinatura ou instalação de APK do OrçaFácil. Para a demonstração autônoma, definir o identificador, escolher o perfil de compilação e conferir o endereço do backend simulado no dispositivo antes de validar o artefato.
+- Total registrado em 14/12 por contagem simples de tarefas, 55 de 59 na 001 e 44 de 47 na 002. São 99 de 106 no conjunto (93,40%). A matriz permite uma revisão de lacunas em Converge. A aceitação final de T047 continua condicionada a T044 e T045.
+
+## Procedimento humano
+
+Usar exclusivamente uma instalação de teste sem dados pessoais. Não limpar o banco existente. Para a parte inteligente, executar `npm --prefix backend run dev:mock` em porta livre, conferir a indicação SIMULADO no terminal e apontar `EXPO_PUBLIC_API_URL` para esse servidor antes de iniciar o Metro. Na porta padrão, usar `http://10.0.2.2:3000` no emulador Android ou o IP local do host em aparelho físico. Não executar a API real. As rotas `/__testes-sqlite?executar=1`, `?executar=aceite` e `?executar=gestao` são de desenvolvimento. Os comandos internos adicionais da cópia temporária não integram o aplicativo publicado.
+
+1. No Pixel, abrir Configurações → Acessibilidade → TalkBack → Usar TalkBack. No iOS disponível, usar o procedimento do Accessibility Inspector na matriz. A escuta do VoiceOver fica fora desta sessão por falta de aparelho físico. Os gestos e as verificações auditivas seguintes se aplicam ao Pixel. Deslizar um dedo para a direita ou esquerda para avançar ou recuar, tocar duas vezes para ativar. Rolar com dois dedos no Android e três no iOS. Escutar cada passo sem depender de cor.
+2. Em instalação vazia, conferir o atalho de cadastro. Criar os três serviços da [tabela](../002-manual.md). Editar um nome, salvar e voltar ao orçamento. Conferir leitura de nome, valor, unidade, permissões de fração, estado dos controles e retorno do foco.
+3. Com mock completo, gerar “Pintar 2,5 m²”. Ouvir carregamento, foco na revisão e pendência com confirmação bloqueada. Selecionar pintura e ouvir R$ 62,50. Cancelar o diálogo e descartar a proposta. Reiniciar somente o mock com `MOCK_CENARIO=invalida npm --prefix backend run dev:mock`. Repetir o pedido. Verificar anúncio do erro, foco no erro, texto editável, nova tentativa e ausência de gravação. Repetir com `indisponivel` e `timeout`. Restaurar o mock completo.
+4. Com a aplicação já carregada, desligar Wi-Fi e dados móveis e ativar modo avião. Preferir uma instalação autônoma para testar abertura a frio. Criar o manual de três itens, cancelar uma vez e confirmar. Ouvir R$ 847,50, mensagem de sucesso e ID. Reabrir a aplicação e localizar a mesma confirmação uma única vez, pesquisar “instalacao”, aplicar origem e intervalo de datas. Ouvir a contagem e o total do painel. Voltar do detalhe e conferir foco no orçamento de origem.
+5. Gerar e abrir os documentos das duas origens. Cancelar o seletor, conferir foco na ação Compartilhar PDF e enviar apenas ao destino local controlado. Comparar ID, subtotais, total e páginas. Conferir reemissão em outro dia, perda do arquivo temporário de teste e recuperação sem duplicação. Não apagar dados do app. Para o roteiro completo de falhas consultar [G e H](../../../specs/002-gestao-orcamentos/quickstart.md).
+6. Repetir os quatro fluxos em tela compacta e ampla, claro e escuro, com texto padrão e ampliado a 200%. Registrar a escala efetiva. Conferir teclado aberto, rolagem até os últimos campos, leitura das casas decimais, botões e retorno. Testar a versão sem o botão de ferramentas do Expo Go. Restaurar as preferências originais.
+
+Para cada aparelho, registrar data, modelo, versão, leitor, escala, cenário, anúncio ouvido, posição do foco, resultado e falha reproduzível. Identificar em qual passo um participante conseguiu explicar a origem, a pendência e o total. Anexar somente material sintético. Usar os [roteiros da 001](../../../specs/001-orcamento-inteligente/quickstart.md) e [da 002](../../../specs/002-gestao-orcamentos/quickstart.md) antes de encerrar as respectivas tarefas.

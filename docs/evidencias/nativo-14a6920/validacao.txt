@@ -1,0 +1,34 @@
+14/12/2026 · 9af4362 · Node v24.24.0
+npm run validate · saída 0
+> orcafacil_ai_utfpr_2026@1.0.0 validate
+> node scripts/validate.mjs
+> orcafacil_ai_utfpr_2026@1.0.0 lint
+> expo lint
+> orcafacil_ai_utfpr_2026@1.0.0 typecheck
+> tsc --noEmit && tsc --project tests/tsconfig.json
+> orcafacil_ai_utfpr_2026@1.0.0 test
+> node --test 'tests/unit/**/*.test.ts' tests/integration/criacao-inteligente.test.ts tests/integration/recuperacao-geracao.test.ts tests/integration/descarte-proposta.test.ts
+ℹ tests 39
+ℹ pass 39
+ℹ fail 0
+> orcafacil-backend@1.0.0 lint
+> eslint .
+> orcafacil-backend@1.0.0 typecheck
+> tsc --noEmit
+> orcafacil-backend@1.0.0 test
+> node --test 'tests/unit/**/*.test.ts' 'tests/contract/**/*.test.ts'
+ℹ tests 17
+ℹ pass 17
+ℹ fail 0
+npx expo-doctor · saída 0
+Running 20 checks on your project...
+20/20 checks passed. No issues detected!
+git diff --check · saída 0
+EXPO_OFFLINE=1 CI=1 npx expo export --platform android --max-workers 2 com saída temporária
+› android bundles (1):
+_expo/static/js/android/entry-0ae8f14a4ccadb81949322001d2e7c47.hbc (7.7MB)
+
+› Files (1):
+metadata.json (2.2KB)
+
+Exported: /tmp/n14/export-android-9af4362

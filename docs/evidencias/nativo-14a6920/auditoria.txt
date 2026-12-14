@@ -1,0 +1,11 @@
+Histórico · 13/12/2026 · XCTest · avisos coletados sem interromper a auditoria
+AUDITORIA Label not human-readable gearshape.fill
+AUDITORIA Potentially inaccessible text
+FIM_AUDITORIA
+Rejeição simulada · 14/12/2026 · consulta inicial por StaticText
+-[Aceite.Aceite testManual] : XCTAssertTrue failed
+Consulta corrigida pelo rótulo acessível
+ALERTA 1 O serviço devolveu uma resposta inválida. Seu texto foi preservado.
+** TEST SUCCEEDED **
+{"requisicaoId":"51d80b3e-7087-4803-8369-b2d34e2a478f","codigo":"RESPOSTA_IA_INVALIDA","etapa":"interpretacao","duracaoMs":794}
+{"requisicaoId":"c7725963-6fec-45bb-a428-7b64c6571ad4","codigo":"RESPOSTA_IA_INVALIDA","etapa":"interpretacao","duracaoMs":5}

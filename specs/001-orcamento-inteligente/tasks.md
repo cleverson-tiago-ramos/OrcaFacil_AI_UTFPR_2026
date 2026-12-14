@@ -4,6 +4,8 @@ description: "Plano de tarefas para implementar a especificação 001-orcamento-
 
 # Tarefas de implementação — Orçamento Inteligente
 
+[Aceite nativo de 14/12/2026](../../docs/evidencias/nativo-14a6920/README.md) · [Retorno e rolagem no XCTest](../../docs/evidencias/nativo-14a6920/retorno-ios.txt) · [Critérios e limites](../../docs/evidencias/nativo-14a6920/acessibilidade.md) · 55 de 59 concluídas. T050 e T051 seguem sem aprovação real. T053 parcial com TalkBack ativo e escuta pendente. T054 parcial com XCTest no simulador, sem escuta do VoiceOver por indisponibilidade de aparelho físico.
+
 **Entradas** — [Constituição v1.0.0](../../.specify/memory/constitution.md), [especificação e Clarifications](spec.md), [plano](plan.md), [pesquisa](research.md), [modelo de dados](data-model.md), [contrato REST](contracts/orcamento-inteligente.md) e [guia de validação](quickstart.md).
 
 **Revisões de requisitos** — [Geral](checklists/requirements.md), [IA](checklists/inteligencia-artificial.md), [financeiro](checklists/regras-financeiras.md), [segurança](checklists/seguranca-privacidade.md), [mobile](checklists/experiencia-mobile.md), [harness](checklists/harness-qualidade.md) e [escopo](checklists/escopo.md).

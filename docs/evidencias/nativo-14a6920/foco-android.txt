@@ -1,0 +1,5 @@
+1 android.widget.EditText Solicitação de orçamento pintar
+2 android.widget.Button Gerar proposta
+3 android.view.View O serviço devolveu uma resposta inválida. Seu texto foi preservado.
+4 android.widget.Button Tentar novamente
+5 android.widget.EditText Solicitação de orçamento pintar

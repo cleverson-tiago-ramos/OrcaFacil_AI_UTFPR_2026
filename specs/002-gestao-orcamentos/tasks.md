@@ -105,3 +105,10 @@ Integrar todas as histórias. A validação comum independe da disponibilidade d
 ## Critério de encerramento
 
 Rastrear separadamente resultados automatizados, inspeções humanas e limitações de ambiente. A aprovação documental dos checklists não conclui tarefas. A calibração, latência e ensaios formais pendentes da 001 não são aprovados pela regressão simulada da 002.
+
+## Phase 8: Convergence
+
+[Auditoria de 14/12](../../docs/evidencias/converge-final.md) · 44/49 incluindo as verificações abaixo. Incorporar os resultados a T044/T045 antes de T047.
+
+- [ ] T048 Registrar o alvo efetivo do leitor após fechar detalhe e compartilhamento em ambas as plataformas e corrigir desvios reproduzíveis em linha-orcamento.tsx ou acoes-pdf.tsx conforme RF-013 e CS-006 (partial)
+- [ ] T049 Conferir abertura autônoma offline, reemissão em outra data por origem e recuperação após perda do PDF temporário no iOS, registrando tentativas e IDs em docs/evidencias/002-ios.md conforme RF-010, RF-011, RF-014 e CS-001/003/005/007 (partial)

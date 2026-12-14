@@ -150,7 +150,7 @@ A resposta do Gemini é estruturada em JSON e validada com Zod e verificações 
 
 ### Embeddings e recuperação semântica (RAG)
 
-O sistema representa serviços e ocorrências em vetores de 768 dimensões e utiliza similaridade de cosseno para recuperar candidatos do catálogo. A recuperação fundamenta as sugestões exibidas na revisão humana.
+O sistema representa serviços e ocorrências em vetores de 768 dimensões e utiliza similaridade de cosseno para recuperar candidatos do catálogo. No provedor real, a recuperação fundamenta as sugestões exibidas na revisão humana. A demonstração simulada usa um dublê.
 
 Trata-se de uma arquitetura de recuperação semântica aplicada à revisão, inspirada em RAG: não há uma segunda geração para selecionar preços ou produzir o orçamento financeiro. A associação automática permanece desabilitada enquanto a calibração não satisfizer os critérios de aceitação.
 
@@ -202,9 +202,13 @@ flowchart LR
 
 | Especificação                                                          | Escopo                                               | Progresso registrado |
 | ---------------------------------------------------------------------- | ---------------------------------------------------- | -------------------: |
-| [001 — Orçamento inteligente](specs/001-orcamento-inteligente/spec.md) | IA, recuperação semântica, revisão e cálculo         |       55/59 — 93,22% |
-| [002 — Gestão de orçamentos](specs/002-gestao-orcamentos/spec.md)      | Manual, histórico, dashboard, PDF e compartilhamento |       44/47 — 93,62% |
-| **Total**                                                              |                                                      |  **99/106 — 93,40%** |
+| [001 — Orçamento inteligente](specs/001-orcamento-inteligente/spec.md) | IA, recuperação semântica, revisão e cálculo         |       55/62 — 88,71% |
+| [002 — Gestão de orçamentos](specs/002-gestao-orcamentos/spec.md)      | Manual, histórico, dashboard, PDF e compartilhamento |       44/49 — 89,80% |
+| **Total**                                                              |                                                      |  **99/111 — 89,19%** |
+
+Em 14/12, a base original tinha 99/106 tarefas concluídas (93,40%). A tabela inclui cinco verificações adicionais abertas em Converge. O percentual mede tarefas, sem ponderar esforço.
+
+**Parecer acadêmico com ressalvas** · [Auditoria final e preparação do APK](docs/evidencias/converge-final.md) · [Slides editáveis](docs/evidencias/conceitos-apresentacao.pptx)
 
 ### Harness Engineering e Context Engineering
 
@@ -224,6 +228,7 @@ git clone https://github.com/cleverson-tiago-ramos/OrcaFacil_AI_UTFPR_2026.git
 cd OrcaFacil_AI_UTFPR_2026
 npm ci
 npm --prefix backend ci
+git config core.hooksPath .githooks
 ```
 
 ### Modo simulado — demonstração sem credenciais
@@ -244,7 +249,7 @@ EXPO_PUBLIC_API_URL=http://10.0.2.2:3000 npx expo start --android
 EXPO_PUBLIC_API_URL=http://127.0.0.1:3000 npx expo start --ios
 ```
 
-O mock reproduz o contrato REST com fixtures controladas. Não executa inferência real nem consome quota do Gemini. Para dispositivo físico, configure a URL com o IP de rede do computador e permita a conexão ao backend na rede local.
+O mock reproduz o contrato REST com fixtures controladas. Não executa inferência real nem consome quota do Gemini. Para APK em dispositivo físico, defina EXPO_PUBLIC_API_URL no ambiente preview antes do build com o endereço HTTPS do mock em rede controlada. A URL é pública. Nunca inclua tokens ou chaves. Veja o [procedimento de distribuição](docs/evidencias/converge-final.md#distribuição-android).
 
 ### Modo real — Google Gemini
 
@@ -320,6 +325,8 @@ Os testes locais não equivalem à aprovação dos experimentos reais com Gemini
 | Fluxo offline pela interface  | Validado          | Aceite complementar pendente          |
 | Leitor de tela                | TalkBack parcial  | VoiceOver pendente de aceite integral |
 
+A escuta do TalkBack ainda depende de confirmação humana. O iPhone 17 é simulado e não há aparelho físico para VoiceOver. O retorno do foco não foi comprovado. As fontes foram verificadas em configurações específicas, sem homologação integral a 200%. Consulte a [matriz nativa](docs/evidencias/nativo-14a6920/acessibilidade.md).
+
 ### Experimentos reais com Gemini — prompt v2
 
 No controle exploratório com a solicitação `Instalar 3 tomadas`, a resposta Zero-Shot foi rejeitada pelo schema Zod, enquanto Few-Shot passou pela validação e recuperou o serviço esperado. A similaridade observada foi **0,798966**. Uma única comparação não demonstra superioridade geral de uma estratégia.
@@ -373,7 +380,8 @@ Esses comandos consomem quota real. Execute-os de forma controlada e não altere
 - [ ] T053 / T054 — concluir aceite Android e iOS da especificação 001.
 - [ ] T044 / T045 — concluir aceite complementar e acessibilidade da especificação 002.
 - [ ] T047 — consolidar aceite integrado.
-- [ ] Executar Converge das especificações e preparar distribuição APK.
+- [ ] 001 T060–062 e 002 T048–049 — conferir resultados das pendências no aceite.
+- [ ] Vincular projeto EAS, gerar, instalar e testar APK após autorização.
 
 O MVP não inclui autenticação, pagamentos, sincronização em nuvem, múltiplas empresas ou interpretação por áudio e imagem. A associação automática permanece desabilitada. O modo simulado é uma contingência explícita para demonstração funcional, não um substituto para evidência experimental real.
 

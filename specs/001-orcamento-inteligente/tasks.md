@@ -185,3 +185,11 @@ Caminhos são relativos à raiz. `backend/` contém a API, `src/` o aplicativo, 
 - Os resultados de implementação e ensaio exigem evidências próprias. Este documento descreve a execução futura.
 
 - Execução de 12/12/2026. [Aceite funcional](../../docs/evidencias/aceite-funcional.md) e [aceite operacional](../../docs/evidencias/aceite-operacional.md) sustentam o status. T007 e T048 têm evidência do Gemini real. T050 ficou aberto após HTTP 429 interromper o ajuste, com associação automática desabilitada. T051 ficou aberto por amostra aquecida incompleta. T053 aguarda ambiente Android. T054 tem SQLite verificado no simulador, com roteiro formal e VoiceOver pendentes.
+
+## Phase 7: Convergence
+
+[Auditoria de 14/12](../../docs/evidencias/converge-final.md) · 55/62 incluindo as verificações abaixo. Usar as mesmas execuções das tarefas de origem.
+
+- [ ] T060 Conferir o relatório de T050 contra os 16 casos independentes e registrar a decisão sobre associação em docs/evidencias/calibracao.md conforme RF-020 e CS-013 (partial)
+- [ ] T061 Conferir anúncios de erro e início da revisão em T053/T054 e localizar os avisos da auditoria nativa em docs/evidencias/nativo-14a6920/acessibilidade.md conforme RF-019 e CS-012 (partial)
+- [ ] T062 Conferir tamanho dos lotes, falhas e p95 aquecido de T051 contra a meta de 8 s em docs/evidencias/latencia.md conforme plan.md e quickstart.md (partial)

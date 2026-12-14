@@ -2,7 +2,7 @@
 
 [Especificação](spec.md) · [Plano](plan.md) · [Pesquisa](research.md) · [Modelo](data-model.md) · [Contratos](contracts/interfaces.md) · [Roteiro A–I](quickstart.md)
 
-[Auditoria de 13/12/2026](../../docs/evidencias/002-aceite.md) · 43 de 47 concluídas. T035, T044, T045 e T047 em aberto.
+[Auditoria de 13/12/2026](../../docs/evidencias/002-aceite.md) · 44 de 47 concluídas. T044, T045 e T047 em aberto.
 
 ## Convenções de execução
 
@@ -68,7 +68,7 @@ Teste independente G–H a partir de um detalhe sintético. Antecipar a composi�
 - [x] T032 [P] [US3] Projetar campos confirmados e compor HTML UTF-8 em `src/services/pdf/documento.ts`. Escapar todo texto externo, aplicar formatação brasileira, CSS local, blocos A4 numerados, títulos repetidos e total junto ao último item. Aprovar T030. Dependências — T030. Rastreio — RF-010, RF-011, RF-012, CS-005.
 - [x] T033 [P] [US3] Encapsular File.canPreview, File.preview e Expo Sharing em `src/services/pdf/arquivo.ts`. Validar disponibilidade, URI e tipo, manter retorno neutro e distinguir falha de cancelamento quando possível. Dependências — T031. Rastreio — RF-011, RF-014, CS-005, CS-007.
 - [x] T034 [US3] Implementar em `src/services/pdf/emissao.ts` Expo Print 595 × 842, cache associado ao ID, regeneração, reemissão e proteção contra respostas obsoletas. Injetar a leitura de detalhe. Aprovar T031. Preparar prova sintética isolada no executor de desenvolvimento `src/app/__testes-sqlite.tsx` sem afetar a abertura normal. Dependências — T032, T033. Rastreio — RF-010, RF-011, RF-014, CS-005, CS-007.
-- [ ] T035 [US3] Usar a prova de emissão isolada de T034. Registrar em `docs/evidencias/002-paginacao.md` arquivos sintéticos com uma e várias páginas nas duas plataformas. Conferir dimensões, margens, títulos, quebras e última linha. Se faltar ambiente, registrar bloqueio e manter pendente. Dependências — T034. Rastreio — RF-010, RF-012, CS-005.
+- [x] T035 [US3] Usar a prova de emissão isolada de T034. Registrar em `docs/evidencias/002-paginacao.md` arquivos sintéticos com uma e várias páginas nas duas plataformas. Conferir dimensões, margens, títulos, quebras e última linha. Se faltar ambiente, registrar bloqueio e manter pendente. Dependências — T034. Rastreio — RF-010, RF-012, CS-005.
 - [x] T036 [US3] Acoplar emissão, abertura e compartilhamento por ações distintas em `src/app/orcamento/[id].tsx`. Tratar espera, falha, repetição e retorno de foco. Impedir envio de arquivo anterior. Conferir G–H com dublês. Dependências — T029, T034. Rastreio — RF-010, RF-011, RF-013, RF-014, CS-005, CS-006, CS-007.
 
 ## Fase 6 — US4 · Dashboard · P2

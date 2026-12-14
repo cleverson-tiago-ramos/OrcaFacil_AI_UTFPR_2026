@@ -1,6 +1,6 @@
 import { Search, SlidersHorizontal, X } from 'lucide-react-native';
 import { useCallback, useRef, useState } from 'react';
-import { FlatList, Keyboard, Pressable, StyleSheet, View } from 'react-native';
+import { FlatList, Keyboard, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Botao, Campo, Cartao } from '@/components/orcamento/controles';
 import { LinhaOrcamento } from '@/components/orcamentos/linha-orcamento';
@@ -19,6 +19,8 @@ const origens = [
 
 export default function Historico() {
   const tema = useTheme();
+  const { width, fontScale } = useWindowDimensions();
+  const coluna = width / fontScale < 320 ? s.colunaInteira : s.coluna;
   const lista = useRef<FlatList<Resumo>>(null);
   const [campos, editar] = useState<Filtro>({});
   const [filtro, aplicar] = useState<Filtro>({});
@@ -48,8 +50,8 @@ export default function Historico() {
       <Campo rotulo="Pesquisar orçamento" placeholder="Identificador ou nome do serviço" value={campos.texto ?? ''}
         onChangeText={texto => editar({ ...campos, texto })} returnKeyType="search" onSubmitEditing={() => buscar(campos)} />
       <View style={s.linha}>
-        <View style={s.coluna}><Botao titulo={expandido ? 'Ocultar filtros' : 'Filtros'} icone={SlidersHorizontal} secundario agir={() => expandir(!expandido)} /></View>
-        <View style={s.coluna}><Botao titulo="Buscar" icone={Search} agir={() => buscar(campos)} /></View>
+        <View style={coluna}><Botao titulo={expandido ? 'Ocultar filtros' : 'Filtros'} icone={SlidersHorizontal} secundario agir={() => expandir(!expandido)} /></View>
+        <View style={coluna}><Botao titulo="Buscar" icone={Search} agir={() => buscar(campos)} /></View>
       </View>
       {expandido && <>
         <ThemedText type="smallBold">Origem</ThemedText>
@@ -64,7 +66,7 @@ export default function Historico() {
           })}
         </View>
         <View style={s.linha}>
-          {(['inicio','fim'] as const).map(k => <View style={s.coluna} key={k}>
+          {(['inicio','fim'] as const).map(k => <View style={coluna} key={k}>
             <Campo rotulo={k === 'inicio' ? 'De' : 'Até'} placeholder="DD/MM/AAAA" keyboardType="number-pad"
               value={campos[k] ?? ''} onChangeText={v => editar({ ...campos, [k]: v.replace(/\D/g,'').slice(0,8)
                 .replace(/^(\d{2})(\d)/,'$1/$2').replace(/^(\d{2}\/\d{2})(\d)/,'$1/$2') })} />
@@ -93,6 +95,7 @@ export default function Historico() {
 const s = StyleSheet.create({
   pagina: { padding: 16, gap: 12, width: '100%', alignSelf: 'center', maxWidth: 760 },
   linha: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  colunaInteira: { width: '100%' },
   coluna: { flexGrow: 1, flexBasis: 138 },
   opcao: { flexGrow: 1, minHeight: 48, paddingHorizontal: 10, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 });

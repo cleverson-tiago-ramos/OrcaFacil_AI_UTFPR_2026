@@ -1,0 +1,7 @@
+mock erros
+{"requisicaoId":"b1bdb667-09de-4111-97c0-1c1d9279c7ca","codigo":"RESPOSTA_IA_INVALIDA","etapa":"interpretacao","duracaoMs":34}
+{"requisicaoId":"2b9ec7ad-e720-407c-8a28-0cdf9eb0d314","codigo":"IA_INDISPONIVEL","etapa":"interpretacao","duracaoMs":1}
+{"requisicaoId":"c86a1eae-554a-4958-8fd2-556f53547f1c","codigo":"RESPOSTA_IA_INVALIDA","etapa":"interpretacao","duracaoMs":0}
+{"requisicaoId":"10c3ab8f-c839-4947-9aa6-8209688fa546","codigo":"IA_INDISPONIVEL","etapa":"interpretacao","duracaoMs":1}
+{"requisicaoId":"faba7cef-1706-44bc-bd80-ec5ac7fc3351","codigo":"TEMPO_LIMITE","etapa":"interpretacao","duracaoMs":5002}
+{"requisicaoId":"afdd2859-84b5-412b-ad12-b58e0c401962","codigo":"TEMPO_LIMITE","etapa":"interpretacao","duracaoMs":5003}

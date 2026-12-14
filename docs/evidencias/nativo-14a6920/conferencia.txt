@@ -1,0 +1,42 @@
+ios-recebido 1 (0.0, 0.0, 595.0, 842.0) OrçaFácil AI
+Página 1 de 4
+Orçamento
+Nº teste Pintura de parede 11 2,5 m² R$ 25,00 R$ 62,50 11
+ios-recebido 2 (0.0, 0.0, 595.0, 842.0) OrçaFácil AI
+Página 2 de 4
+Orçamento
+Nº teste Pintura de parede 22 2,5 m² R$ 25,00 R$ 62,50 11
+ios-recebido 3 (0.0, 0.0, 595.0, 842.0) OrçaFácil AI
+Página 3 de 4
+Orçamento
+Nº teste Pintura de parede 33 2,5 m² R$ 25,00 R$ 62,50 11
+ios-recebido 4 (0.0, 0.0, 595.0, 842.0) OrçaFácil AI
+Página 4 de 4
+Orçamento
+Nº teste  m² R$ 25,00 R$ 62,50
+Total geral
+R$ 2.500,00 7
+multipagina 1 (0.0, 0.0, 594.95996, 840.95996) OrçaFácil AI
+Página 1 de 4
+Orçamento
+Nº teste Pintura de parede 11 2,5 m² R$ 25,00 R$ 62,50 11
+multipagina 2 (0.0, 0.0, 594.95996, 840.95996) OrçaFácil AI
+Página 2 de 4
+Orçamento
+Nº teste Pintura de parede 22 2,5 m² R$ 25,00 R$ 62,50 11
+multipagina 3 (0.0, 0.0, 594.95996, 840.95996) OrçaFácil AI
+Página 3 de 4
+Orçamento
+Nº teste Pintura de parede 33 2,5 m² R$ 25,00 R$ 62,50 11
+multipagina 4 (0.0, 0.0, 594.95996, 840.95996) OrçaFácil AI
+Página 4 de 4
+Orçamento
+Nº teste  m² R$ 25,00 R$ 62,50
+Total geral
+R$ 2.500,00 7
+simples 1 (0.0, 0.0, 594.95996, 840.95996) OrçaFácil AI
+Página 1 de 1
+Orçamento
+Nº manua 0 m² R$ 65,00 R$ 650,00
+Total geral
+R$ 847,50 1

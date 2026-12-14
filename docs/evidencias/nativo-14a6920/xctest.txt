@@ -1,0 +1,14 @@
+ios14manual.log
+	 Executed 1 test, with 0 failures (0 unexpected) in 31.629 (31.642) seconds
+ios14local.log
+	 Executed 1 test, with 0 failures (0 unexpected) in 17.673 (17.695) seconds
+ios14edit.log
+	 Executed 1 test, with 0 failures (0 unexpected) in 13.408 (13.420) seconds
+ios14cad.log
+	 Executed 1 test, with 1 failure (0 unexpected) in 21.841 (21.861) seconds
+ios14ia.log
+	 Executed 1 test, with 0 failures (0 unexpected) in 22.124 (22.150) seconds
+ios14filter.log
+	 Executed 1 test, with 0 failures (0 unexpected) in 32.009 (32.033) seconds
+ios14share.log
+	 Executed 1 test, with 0 failures (0 unexpected) in 10.682 (10.699) seconds

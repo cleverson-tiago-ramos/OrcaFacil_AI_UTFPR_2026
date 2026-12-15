@@ -13,3 +13,5 @@ A largura lógica de 1080 dp com fonte em 2,0 foi exercitada na [retomada](nativ
 A entrega do [PDF inteligente](nativo-14a6920/inteligente14.pdf) ao receptor local confirmou reemissão em outro dia sem rede padrão. [Verificação do arquivo e navegação por teclado](nativo-14a6920/README.md#verificações-complementares).
 
 [Atualização de 14/12 com resultados por critério e limitações da escuta](nativo-14a6920/acessibilidade.md)
+
+[APK preview 1.0.0 em 14/12](apk-preview.md) · Persistência offline, interpretação simulada, arquivo recebido e ressalva no descarte manual. T044 permanece parcial.

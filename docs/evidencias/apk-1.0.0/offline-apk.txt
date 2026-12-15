@@ -1,0 +1,4 @@
+1
+Active default network: none
+5401
+Expo Go inativo

@@ -3,6 +3,7 @@
     "preview": {
       "distribution": "internal",
       "environment": "preview",
+      "env": { "EXPO_PUBLIC_MOCK": "1" },
       "android": {
         "buildType": "apk"
       }

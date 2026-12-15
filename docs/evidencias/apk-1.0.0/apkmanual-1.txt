@@ -1,0 +1,12 @@
+OrçaFácil AI
+Página 1 de 1
+Orçamento
+Nº c16d8280d9a67906c7e65a1224442c36
+Emissão · 14/12/2026
+Confirmação · 14/12/2026
+Serviço Qtd. Unid. Valor unitário Subtotal
+Pintura 2,5 m² R$ 25,00 R$ 62,50
+Tomada 3 un R$ 45,00 R$ 135,00
+Piso 10 m² R$ 65,00 R$ 650,00
+Total geral
+R$ 847,50

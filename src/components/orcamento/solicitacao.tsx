@@ -15,7 +15,11 @@ export function Solicitacao({ texto, editar, gerar, carregando, catalogoVazio, i
       <Sparkles size={22} color={tema.primary} />
       <ThemedText accessibilityRole="header" type="subtitle" style={{ flex: 1 }}>Descreva o pedido</ThemedText>
     </View>
-    <ThemedText themeColor="textSecondary">A IA sugere os serviços. Você revisa os itens e confirma os valores do seu catálogo.</ThemedText>
+    <ThemedText themeColor="textSecondary">
+      {process.env.EXPO_PUBLIC_MOCK === '1'
+        ? 'Ambiente simulado · Sem Gemini. Use apenas dados fictícios e revise os itens antes de confirmar.'
+        : 'A IA sugere os serviços. Você revisa os itens e confirma os valores do seu catálogo.'}
+    </ThemedText>
     <Campo rotulo="Solicitação de orçamento" placeholder="Ex.: Pintar 2,5 m² na cozinha e instalar 3 tomadas."
       multiline maxLength={2000} value={texto} onChangeText={editar} editable={!carregando} />
     <ThemedText type="small" themeColor="textSecondary">Evite incluir dados pessoais do cliente.</ThemedText>

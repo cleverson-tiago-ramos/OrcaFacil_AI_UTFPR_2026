@@ -1,0 +1,128 @@
+{
+  "requisicaoId": "3767fee9-923f-4626-8487-951c7330407a",
+  "ocorrencias": [
+    {
+      "servicoSolicitado": "Preciso pintar",
+      "trecho": "Preciso pintar 2,5 metros quadrados de parede da cozinha",
+      "quantidade": {
+        "estado": "explicita",
+        "valor": "2.5"
+      },
+      "unidadeSolicitada": "metros quadrados",
+      "estadoUnidade": "explicita",
+      "contexto": "de parede da cozinha",
+      "evidencia": {
+        "ocorrencia": [
+          0,
+          56
+        ],
+        "servico": [
+          0,
+          14
+        ],
+        "quantidade": [
+          15,
+          18
+        ],
+        "unidade": [
+          19,
+          35
+        ],
+        "contexto": [
+          36,
+          56
+        ]
+      },
+      "id": "o1",
+      "correspondencia": {
+        "estado": "ambigua",
+        "candidatos": [
+          "s1",
+          "s3",
+          "s2"
+        ]
+      }
+    },
+    {
+      "servicoSolicitado": "instalar",
+      "trecho": "instalar 3 tomadas",
+      "quantidade": {
+        "estado": "explicita",
+        "valor": "3"
+      },
+      "unidadeSolicitada": null,
+      "estadoUnidade": "ausente",
+      "contexto": "tomadas",
+      "evidencia": {
+        "ocorrencia": [
+          58,
+          76
+        ],
+        "servico": [
+          58,
+          66
+        ],
+        "quantidade": [
+          67,
+          68
+        ],
+        "unidade": null,
+        "contexto": [
+          69,
+          76
+        ]
+      },
+      "id": "o2",
+      "correspondencia": {
+        "estado": "ambigua",
+        "candidatos": [
+          "s2",
+          "s3",
+          "s1"
+        ]
+      }
+    },
+    {
+      "servicoSolicitado": "colocar",
+      "trecho": "colocar 10 metros quadrados de piso.",
+      "quantidade": {
+        "estado": "explicita",
+        "valor": "10"
+      },
+      "unidadeSolicitada": "metros quadrados",
+      "estadoUnidade": "explicita",
+      "contexto": "de piso.",
+      "evidencia": {
+        "ocorrencia": [
+          79,
+          115
+        ],
+        "servico": [
+          79,
+          86
+        ],
+        "quantidade": [
+          87,
+          89
+        ],
+        "unidade": [
+          90,
+          106
+        ],
+        "contexto": [
+          107,
+          115
+        ]
+      },
+      "id": "o3",
+      "correspondencia": {
+        "estado": "ambigua",
+        "candidatos": [
+          "s3",
+          "s1",
+          "s2"
+        ]
+      }
+    }
+  ]
+}

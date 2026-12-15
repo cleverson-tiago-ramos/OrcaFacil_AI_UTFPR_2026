@@ -193,3 +193,5 @@ Caminhos são relativos à raiz. `backend/` contém a API, `src/` o aplicativo, 
 - [ ] T060 Conferir o relatório de T050 contra os 16 casos independentes e registrar a decisão sobre associação em docs/evidencias/calibracao.md conforme RF-020 e CS-013 (partial)
 - [ ] T061 Conferir anúncios de erro e início da revisão em T053/T054 e localizar os avisos da auditoria nativa em docs/evidencias/nativo-14a6920/acessibilidade.md conforme RF-019 e CS-012 (partial)
 - [ ] T062 Conferir tamanho dos lotes, falhas e p95 aquecido de T051 contra a meta de 8 s em docs/evidencias/latencia.md conforme plan.md e quickstart.md (partial)
+
+**15/12/2026 · T044/T047 · RF-016 · CS-009** — [Regressão de descarte](../../docs/evidencias/descarte-1.0.1/README.md) verificada em Expo Go no Android e iOS. Repetida com sucesso no [APK 1.0.1 do Pixel 8](../../docs/evidencias/apk-1.0.1/README.md), incluindo retorno ao painel e ausência de nova confirmação. Os aceites integrais continuam abertos.

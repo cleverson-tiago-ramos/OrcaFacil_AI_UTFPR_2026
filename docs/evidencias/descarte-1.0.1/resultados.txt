@@ -1,0 +1,27 @@
+iOS · select id,origem from orcamentos order by id; select count(*) from itens_orcamento;
+Antes
+9a2753d2d49620e6eb5e34ebdb51a711|manual
+aceite-84750|inteligente
+6
+Depois
+9a2753d2d49620e6eb5e34ebdb51a711|manual
+aceite-84750|inteligente
+6
+    t =     6.36s Tap "Continuar revisando" Button
+    t =    10.74s Tap "Descartar" Button
+    t =    20.29s Tap "Continuar revisando" Button
+    t =    24.60s Tap "Descartar" Button
+	 Executed 1 test, with 0 failures (0 unexpected) in 27.862 (27.864) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 27.862 (27.865) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 27.862 (27.872) seconds
+** TEST SUCCEEDED **
+✔ continuar mantém a proposta e descartar retoma a ação bloqueada uma vez após limpar (0.699041ms)
+✔ durante a gravação não abre diálogo nem retoma a saída (0.076542ms)
+ℹ tests 41
+ℹ pass 41
+ℹ fail 0
+ℹ tests 17
+ℹ pass 17
+ℹ fail 0
+Running 20 checks on your project...
+20/20 checks passed. No issues detected!

@@ -62,3 +62,5 @@ Plano Free com um dos 15 builds Android utilizados antes da solicitação. O DNS
 ### Ressalva reproduzida
 
 Com um item manual não salvo, voltar pelo cabeçalho e tocar Descartar deixou o [diálogo](apk-1.0.0/a-apk-sair.png) [visível após a ação](apk-1.0.0/a-apk-descartada.png). Também observado com Voltar do Android. Continuar revisando, remover os itens e voltar funcionou. O [painel final](apk-1.0.0/a-apk-final.png) permaneceu em duas confirmações. Não considerar o descarte aprovado na T044. Investigar a interação entre usePreventRemove, o estado dos itens em manual.tsx e o despacho da navegação antes de outra versão. Não houve alteração desse fluxo no binário testado.
+
+**Atualização de 15/12/2026** · [Aceite do APK 1.0.1](apk-1.0.1/README.md). O mock passou para HTTPS independente do Mac. Descarte aprovado no binário Android. T044 segue parcial pela acessibilidade e cobertura operacional restante. Os procedimentos anteriores de túnel são históricos.

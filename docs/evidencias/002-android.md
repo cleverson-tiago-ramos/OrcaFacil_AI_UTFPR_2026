@@ -15,3 +15,5 @@ A entrega do [PDF inteligente](nativo-14a6920/inteligente14.pdf) ao receptor loc
 [Atualização de 14/12 com resultados por critério e limitações da escuta](nativo-14a6920/acessibilidade.md)
 
 [APK preview 1.0.0 em 14/12](apk-preview.md) · Persistência offline, interpretação simulada, arquivo recebido e ressalva no descarte manual. T044 permanece parcial.
+
+**Atualização de 15/12/2026** · [Aceite do APK 1.0.1](apk-1.0.1/README.md). O mock passou para HTTPS independente do Mac. Descarte aprovado no binário Android. T044 segue parcial pela acessibilidade e cobertura operacional restante. Os procedimentos anteriores de túnel são históricos.

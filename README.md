@@ -10,7 +10,7 @@
 ![Node.js](https://img.shields.io/badge/Node.js-24-339933?logo=node.js&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-Local-003B57?logo=sqlite)
 ![Gemini](https://img.shields.io/badge/Google-Gemini-4285F4)
-![Tests](https://img.shields.io/badge/Testes-56%2F56-brightgreen)
+![Tests](https://img.shields.io/badge/Testes-58%2F58-brightgreen)
 ![Platforms](https://img.shields.io/badge/Plataformas-Android%20%7C%20iOS-blue)
 
 Projeto acadêmico — Pós-graduação em Desenvolvimento Mobile | UTFPR — 2026
@@ -18,6 +18,12 @@ Projeto acadêmico — Pós-graduação em Desenvolvimento Mobile | UTFPR — 20
 [Visão geral](#-visão-geral) • [Arquitetura](#-arquitetura) • [Inteligência artificial](#-inteligência-artificial) • [Instalação](#-instalação-e-execução) • [Resultados](#-resultados-e-validação)
 
 </div>
+
+## Android 1.0.1 · demonstração acadêmica
+
+[Baixar APK](https://expo.dev/artifacts/eas/OvKPOtxMeE6q4ctRBE-tQ7qAqHaOHyMK2Jztq7GayAY.apk) · [Evidências, ressalvas e SHA-256](docs/evidencias/apk-1.0.1/README.md) · [Verificar mock HTTPS](https://orcafacil-utfpr26-d25261--p568k7fomu.expo.app/health)
+
+Distribuição interna de 15/12/2026. O mock hospedado no Expo funciona sem o Mac. Use apenas dados fictícios. A interpretação requer internet. O catálogo, o orçamento manual, o histórico e a emissão de PDF são locais. O descarte foi validado após atualização sobre a versão 1.0.0. Houve um alerta de espera do teclado no emulador durante entrada automatizada longa, sem recorrência em duas repetições.
 
 ## 🎯 Visão geral
 
@@ -208,7 +214,7 @@ flowchart LR
 
 Em 14/12, a base original tinha 99/106 tarefas concluídas (93,40%). A tabela inclui cinco verificações adicionais abertas em Converge. O percentual mede tarefas, sem ponderar esforço.
 
-**Parecer acadêmico com ressalvas** · [Auditoria final e preparação do APK](docs/evidencias/converge-final.md) · [Slides editáveis](docs/evidencias/conceitos-apresentacao.pptx)
+**Parecer acadêmico com ressalvas** · [Auditoria final e distribuição do APK](docs/evidencias/converge-final.md) · [Slides editáveis](docs/evidencias/conceitos-apresentacao.pptx)
 
 ### Harness Engineering e Context Engineering
 
@@ -302,9 +308,9 @@ git diff --check
 
 | Verificação                          | Último resultado registrado |
 | ------------------------------------ | --------------------------- |
-| Testes mobile                        | 39/39                       |
+| Testes mobile                        | 41/41                       |
 | Testes backend                       | 17/17                       |
-| Total de testes automatizados locais | **56/56**                   |
+| Total de testes automatizados locais | **58/58**                   |
 | Expo Doctor                          | **20/20**                   |
 | ESLint e TypeScript                  | Aprovados                   |
 | Git Diff Check                       | Aprovado                    |
@@ -381,7 +387,8 @@ Esses comandos consomem quota real. Execute-os de forma controlada e não altere
 - [ ] T044 / T045 — concluir aceite complementar e acessibilidade da especificação 002.
 - [ ] T047 — consolidar aceite integrado.
 - [ ] 001 T060–062 e 002 T048–049 — conferir resultados das pendências no aceite.
-- [ ] Vincular projeto EAS, gerar, instalar e testar APK após autorização.
+- [x] [APK 1.0.0 gerado e testado](docs/evidencias/apk-preview.md) em 14/12.
+- [x] [Descarte manual e inteligente no APK 1.0.1](docs/evidencias/apk-1.0.1/README.md) verificado no Pixel 8 em 15/12.
 
 O MVP não inclui autenticação, pagamentos, sincronização em nuvem, múltiplas empresas ou interpretação por áudio e imagem. A associação automática permanece desabilitada. O modo simulado é uma contingência explícita para demonstração funcional, não um substituto para evidência experimental real.
 

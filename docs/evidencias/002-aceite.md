@@ -37,3 +37,5 @@ Para as tarefas verificadas no host vale o ambiente e o comando da [regressão](
 A cobertura indica rastreabilidade. O aceite integral continua aberto. Separadamente, a [001](../../specs/001-orcamento-inteligente/tasks.md) mantém T050 e T051 para calibração e latência reais e T053 e T054 para ensaios nativos. A associação automática permanece desabilitada.
 
 [Atualização de 14/12 com resultados por critério e limitações da escuta](nativo-14a6920/acessibilidade.md)
+
+**Atualização de 15/12/2026** · [Aceite do APK 1.0.1](apk-1.0.1/README.md). O mock passou para HTTPS independente do Mac. Descarte aprovado no binário Android. T044 segue parcial pela acessibilidade e cobertura operacional restante. Os procedimentos anteriores de túnel são históricos.

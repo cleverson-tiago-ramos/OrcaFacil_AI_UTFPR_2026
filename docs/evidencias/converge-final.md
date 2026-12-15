@@ -1,10 +1,10 @@
 # OrçaFácil AI · Auditoria final de convergência
 
-14/12/2026 · UTFPR · apresentação em 16/12 às 19h · base main d532e07
+14/12/2026 · atualização em 15/12/2026 · UTFPR · apresentação em 16/12 às 19h · base main d532e07
 
 ## Parecer executivo
 
-**APROVADO COM RESSALVAS para entrega acadêmica com simulação identificada.** Os fluxos centrais têm demonstração reproduzível e registros de operação nos dois sistemas. A distribuição de um APK assinado, o aceite dos leitores de tela e a avaliação independente do provedor seguem abertos. Nenhum impede apresentar o aplicativo nos simuladores com dados sintéticos. Não apresentar a versão como homologada para produção.
+**APROVADO COM RESSALVAS para entrega acadêmica com simulação identificada.** Os fluxos centrais têm demonstração reproduzível e registros de operação nos dois sistemas. A [distribuição interna da 1.0.1](apk-1.0.1/README.md) foi validada no Pixel 8. Um alerta de teclado não se repetiu em dois ensaios. O aceite dos leitores de tela e a avaliação independente do provedor seguem abertos. Nenhum impede apresentar o aplicativo nos simuladores com dados sintéticos. Não apresentar a versão como homologada para produção.
 
 | Contagem sem ponderação | Base original | Com verificações de convergência | Abertas agora |
 |---|---|---|---|
@@ -100,7 +100,7 @@ CS-002 e CS-004 aprovados. CS-001, 003, 005, 006 e 007 parciais no conjunto das 
 |AGENTS.md|AGENTS.md|Define fronteiras, SDK e validação.|Chave restrita ao backend.|Orientação depende de adesão.|
 |Agent Skills|.agents/skills/speckit-converge/SKILL.md|Classifica lacunas e acrescenta tarefas.|Fases 7 e 8 acrescentadas.|Sem extensão de hooks configurada.|
 |Git Hooks|.githooks/pre-commit|Executa a validação antes do commit.|Executável e core.hooksPath ativo.|Cada clone exige configuração.|
-|Testes automatizados|tests/unit/financeiro.test.ts|Verificam centavos, limites e frações.|39 mobile e 17 backend.|Não substituem escuta.|
+|Testes automatizados|tests/unit/financeiro.test.ts|Verificam centavos, limites e frações.|41 mobile e 17 backend.|Não substituem escuta.|
 |Prompt Engineering|backend/src/ia/prompt-builder.ts|Regras v2 preservam ocorrências e literais.|ensaio.test.ts|Falhas reais registradas.|
 |Role Prompting|backend/src/ia/prompt-builder.ts|Define o papel de extrator em pt-BR.|systemInstruction no provedor.|Não garante conformidade.|
 |Zero-Shot|backend/src/ia/prompt-builder.ts|Controle sem exemplos.|gemini-v2/zero.json|Um caso de ajuste rejeitado.|
@@ -119,7 +119,7 @@ CS-002 e CS-004 aprovados. CS-001, 003, 005, 006 e 007 parciais no conjunto das 
 
 ## Resultados e segurança
 
-- Em 14/12, Node 24.24.0 e npm 11.21.3. `npm run validate` passou em lint, tipagem estrita e 56 testes, 39 do app e 17 do backend. `npx expo-doctor` passou em 20/20. `git diff --check` limpo. Os dois lockfiles foram preservados. A instalação limpa está documentada no [README](../../README.md). Não houve nova instalação do aplicativo nem repetição de ensaios nativos.
+- Em 15/12, Node 24.24.0 e npm 11.21.3. `npm run validate` passou em lint, tipagem estrita e 58 testes, 41 do app e 17 do backend. `npx expo-doctor` passou em 20/20. `git diff --check` limpo. Os dois lockfiles foram preservados. A instalação limpa está documentada no [README](../../README.md). O aceite de atualização Android de 15/12 complementa a base histórica.
 - Os 12 destinos HTTPS distintos do README responderam 200 seguindo redirecionamentos. Os dois diagramas Mermaid foram revisados como texto, sem renderização no GitHub. O primeiro representa o caminho do provedor real. O segundo descreve o processo. As seis capturas locais são PNG. As versões de ferramentas de auditoria foram instaladas somente em diretório temporário, sem dependências novas no repositório.
 - Não encontrei chave Gemini ou chave privada pelos padrões de chave Google, atribuição longa a GEMINI_API_KEY e cabeçalhos PEM em arquivos rastreados e diffs dos 18 commits alcançáveis. A busca é heurística. Apenas backend/.env.example está versionado como arquivo de ambiente. git check-ignore confirmou backend/.env e .env.production. Não publicar arquivos de credenciais nem colocar segredos em EXPO_PUBLIC.
 - backend/src/config/env.ts exige chave no real e rejeita mock em produção. O cliente envia texto minimizado e referências sem preços. O servidor valida entrada, evidência literal e resposta. O cliente reconfere referências e preserva texto em erro. A confirmação usa transação e snapshots, sem preço da IA. BigInt usa escala de seis casas e soma 500000 antes da divisão por 1000000 por linha positiva. Duas linhas de 0,5 × R$ 10,01 somam R$ 10,02.
@@ -139,49 +139,11 @@ Nenhuma chamada real ao Gemini nesta auditoria. O único par exploratório de aj
 
 ## Distribuição Android
 
-**Configuração local preparada. Distribuição ainda não verificada.** Faltavam pacote e perfil. O [app.json](../../app.json) usa o identificador proposto br.com.cleversonramos.orcafacilai, versão 1.0.0, reconhecido por expo config com SDK 58. Confirmar a identidade antes da primeira assinatura. O [eas.json](../../eas.json) foi lido pelo esquema @expo/eas-json 28.3.1 com perfil preview, distribuição interna e buildType apk. Sem projectId local, autenticação ou assinatura verificadas. A CLI global eas está ausente. Usar npx conforme AGENTS. Nenhum projeto remoto foi criado.
+[Android 1.0.1](apk-1.0.1/README.md) assinado e testado sobre 1.0.0, código 2, perfil preview e mesmo certificado. O mock da demonstração está em Expo Hosting. Os comandos de desenvolvimento local abaixo seguem disponíveis para ensaios com Metro. O APK usa HTTPS e dispensa o Mac. O teste Android de 15/12 amplia RF-003, RF-009, RF-011 e RF-014 da 002. A matriz multiplataforma continua parcial. O aviso de teclado está documentado no aceite.
 
-Para o aparelho físico, expor exclusivamente o mock com dados sintéticos por HTTPS com certificado confiável e acesso restrito à rede de demonstração. Encaminhar ao mock na porta 3000 via proxy da rede controlada, limitar no firewall o acesso direto à porta e encerrar após a apresentação. Confirmar o marcador SIMULADO no terminal e testar /health no próprio aparelho. O endpoint de saúde sozinho não distingue o provedor. Não expor o backend real sem controle de acesso. O endereço do mock não foi provisionado. Em src/services/endereco-api.ts, 10.0.2.2 é do emulador e 127.0.0.1 é local. Um APK sem a URL adequada pode demonstrar os fluxos manuais, mas não se deve contar com a interpretação no aparelho. A URL é incorporada ao bundle e mudanças exigem novo build.
+## Tag e release v1.0.1
 
-Comandos preparados para execução apenas após autorização. Conferir conta, projeto e eventual variável já existente. Reutilizar o projeto correto em vez de criar um duplicado. Definir URL_MOCK_HTTPS no terminal com a origem segura sem caminho. Se a variável já existir, conferir ou atualizar no painel em lugar de criar novamente.
-
-```sh
-npx eas-cli@latest login
-npx eas-cli@latest whoami
-npx eas-cli@latest init
-npx eas-cli@latest project:info
-npx eas-cli@latest env:list --environment preview
-```
-
-```sh
-(
-  set -eu
-  case "${URL_MOCK_HTTPS:-}" in https://?*) ;; *) exit 1 ;; esac
-  curl -fsS "${URL_MOCK_HTTPS%/}/health"
-  npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_API_URL --value "${URL_MOCK_HTTPS%/}" --visibility plaintext
-)
-```
-
-Após conferir a URL e o vínculo, revisar as mudanças de configuração, preservar a chave de assinatura e executar em etapas.
-
-```sh
-npm run validate && npx expo-doctor && git diff --check
-npx eas-cli@latest build --platform android --profile preview
-```
-
-Baixar o artefato assinado como OrcaFacil-v1.0.0.apk. Usar aparelho de teste limpo, verificar o serial e não sobrescrever instalações. Conferir abertura a frio sem Metro, fluxo manual offline, reinício, PDF e, com rede, mock. Registrar versão, hash e resultado antes de publicar.
-
-```sh
-adb devices
-adb -s "${SERIAL_TESTE:?}" install OrcaFacil-v1.0.0.apk
-shasum -a 256 OrcaFacil-v1.0.0.apk
-```
-
-Referências de configuração do Expo para [APK](https://docs.expo.dev/build-reference/apk/), [perfis EAS](https://docs.expo.dev/build/eas-json/) e [variáveis](https://docs.expo.dev/eas/environment-variables/usage/).
-
-## Tag e release v1.0.0
-
-Sugestão de commit · `chore: consolida auditoria acadêmica e prepara perfil APK interno`
+Sugestão de commit · `fix: corrige descarte e valida atualização Android 1.0.1`
 
 Somente após autorização, com commit final revisado e publicado em main, APK testado correspondente ao mesmo código, gh instalado e autenticado. A CLI gh não estava presente. Verificar se a tag está livre também no remoto. Não mover uma tag existente. Manter o APK fora da árvore Git. Definir APK como caminho absoluto do arquivo verificado. Usar notas públicas sem URL privada ou credenciais. O último comando publica e requer autorização de publicação.
 
@@ -191,18 +153,20 @@ Somente após autorização, com commit final revisado e publicado em main, APK 
   test -z "$(git status --porcelain)"
   test "$(git branch --show-current)" = main
   test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f1)"
-  test -f "${APK:?}"
+  APK="$HOME/Downloads/OrcaFacil-1.0.1.apk"
+  test -f "$APK"
+  test "$(shasum -a 256 "$APK" | cut -d' ' -f1)" = "$(cut -d' ' -f1 docs/evidencias/apk-1.0.1/apk101.sha256)"
   gh auth status
-  tags=$(git ls-remote origin refs/tags/v1.0.0)
+  tags=$(git ls-remote origin refs/tags/v1.0.1)
   test -z "$tags"
-  git tag -a v1.0.0 -m "OrçaFácil AI UTFPR 2026 — versão acadêmica"
-  git push origin refs/tags/v1.0.0
-  gh release create v1.0.0 "$APK" --verify-tag --draft --title "OrçaFácil AI v1.0.0" --notes "Versão acadêmica. IA demonstrada com servidor simulado. Associação automática desativada. Aceite de acessibilidade parcial."
+  git tag -a v1.0.1 -m "OrçaFácil AI UTFPR 2026 — versão acadêmica"
+  git push origin refs/tags/v1.0.1
+  gh release create v1.0.1 "$APK" docs/evidencias/apk-1.0.1/apk101.sha256 --verify-tag --draft --title "OrçaFácil AI v1.0.1" --notes "Versão acadêmica. IA demonstrada com servidor simulado. Associação automática desativada. Aceite de acessibilidade parcial. Alerta isolado de teclado em teste automatizado no emulador."
 )
 ```
 
 ```sh
-gh release edit v1.0.0 --draft=false
+gh release edit v1.0.1 --draft=false
 ```
 
 ## Demonstração recomendada

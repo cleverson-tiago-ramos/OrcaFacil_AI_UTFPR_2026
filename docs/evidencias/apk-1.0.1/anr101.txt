@@ -1,0 +1,1 @@
+12-15 11:36:13.323   710  8375 I am_anr  : [0,7977,br.com.cleversonramos.orcafacilai,552189508,Input dispatching timed out (376e74b br.com.cleversonramos.orcafacilai/br.com.cleversonramos.orcafacilai.MainActivity is not responding. Waited 5021ms for KeyEvent).]

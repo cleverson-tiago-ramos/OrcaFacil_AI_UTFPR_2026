@@ -40,7 +40,11 @@ export default function OrcamentoInteligente() {
   const [expandido, expandir] = useState(false);
   const geracao = useGeracaoOrcamento();
 
-  useDescarteProposta(!salvo && (Boolean(texto.trim()) || Boolean(itens)), geracao.cancelar, fluxo.ocupado);
+  useDescarteProposta(!salvo && (Boolean(texto.trim()) || Boolean(itens)), () => {
+    geracao.cancelar();
+    setTexto('');
+    setItens(null);
+  }, fluxo.ocupado);
 
   function gerar() {
     if (catalogo.estado !== 'pronto' || !catalogo.servicos.length || !texto.trim() || operacao.current || geracao.carregando) return;

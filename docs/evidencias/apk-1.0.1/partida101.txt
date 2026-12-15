@@ -1,0 +1,7 @@
+Starting: Intent { cmp=br.com.cleversonramos.orcafacilai/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: br.com.cleversonramos.orcafacilai/.MainActivity
+TotalTime: 2068
+WaitTime: 2104
+Complete

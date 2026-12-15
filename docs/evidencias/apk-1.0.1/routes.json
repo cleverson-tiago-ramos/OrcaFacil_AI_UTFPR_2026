@@ -1,0 +1,20 @@
+{
+  "apiRoutes": [
+    {
+      "file": "_expo/functions/health+api.js",
+      "page": "/health",
+      "namedRegex": "^/health(?:/)?$",
+      "routeKeys": {}
+    },
+    {
+      "file": "_expo/functions/v1/orcamentos/interpretacoes+api.js",
+      "page": "/v1/orcamentos/interpretacoes",
+      "namedRegex": "^/v1/orcamentos/interpretacoes(?:/)?$",
+      "routeKeys": {}
+    }
+  ],
+  "htmlRoutes": [],
+  "notFoundRoutes": [],
+  "redirects": [],
+  "rewrites": []
+}

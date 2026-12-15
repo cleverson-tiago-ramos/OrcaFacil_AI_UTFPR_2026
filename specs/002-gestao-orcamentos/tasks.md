@@ -112,3 +112,5 @@ Rastrear separadamente resultados automatizados, inspeções humanas e limitaç�
 
 - [ ] T048 Registrar o alvo efetivo do leitor após fechar detalhe e compartilhamento em ambas as plataformas e corrigir desvios reproduzíveis em linha-orcamento.tsx ou acoes-pdf.tsx conforme RF-013 e CS-006 (partial)
 - [ ] T049 Conferir abertura autônoma offline, reemissão em outra data por origem e recuperação após perda do PDF temporário no iOS, registrando tentativas e IDs em docs/evidencias/002-ios.md conforme RF-010, RF-011, RF-014 e CS-001/003/005/007 (partial)
+
+**15/12/2026 · T021/T044/T045 · RF-003 e RF-009 · CS-002** — [Regressão de descarte](../../docs/evidencias/descarte-1.0.1/README.md) verificada em Expo Go no Android e iOS. Repetida com sucesso no [APK 1.0.1 do Pixel 8](../../docs/evidencias/apk-1.0.1/README.md), incluindo retorno ao painel e ausência de nova confirmação. Os aceites integrais continuam abertos.

@@ -1,0 +1,10 @@
+✔ continuar mantém a proposta e descartar retoma a ação bloqueada uma vez após limpar (1.508875ms)
+✔ durante a gravação não abre diálogo nem retoma a saída (0.097458ms)
+ℹ tests 41
+ℹ pass 41
+ℹ fail 0
+ℹ tests 17
+ℹ pass 17
+ℹ fail 0
+Running 20 checks on your project...
+20/20 checks passed. No issues detected!

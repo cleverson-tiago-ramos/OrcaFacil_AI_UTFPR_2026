@@ -1,0 +1,3 @@
+Active default network: none
+Expo Go inativo
+adb reverse --list

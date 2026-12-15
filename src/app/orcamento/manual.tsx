@@ -28,7 +28,7 @@ export default function Manual() {
   const consulta = useRef(false);
   const sequencia = useRef(0);
   const ocupado = consultando || fluxo.ocupado;
-  useDescarteProposta(!fluxo.salvo && itens.length > 0, fluxo.reiniciar, fluxo.ocupado);
+  useDescarteProposta(!fluxo.salvo && itens.length > 0, () => atualizar([]), fluxo.ocupado);
 
   function atualizar(novos: ItemRevisao[]) {
     fluxo.reiniciar();
